@@ -50,7 +50,7 @@ Criar a classe Documento e sua hierarquia de classes que representa adequadament
 
 **OBS.:** quadrados vermelhos vazados indicam visibilidade privada e círculos verdes indicam visibilidade pública. 
 
-<img Images="diagrama_uml.png" alt="diagrama_uml" width="1000">
+!["Diagrama UML"](diagrama_uml.png)
 
 Os construtores das classes devem ser completos. A ordem dos parâmetros é a mesma ordem em que aparecem no diagrama UML, sendo que atributos de superclasses devem aparecer antes dos atributos da própria classe na sequência de parâmetros. 
 
