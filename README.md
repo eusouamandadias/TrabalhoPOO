@@ -1,4 +1,5 @@
-O Burocrata
+## Trabalho Prático 1 
+## O Burocrata
 
 Certa vez no Alegrete, o sistema de processos acadêmicos da UNIPAMPA sofreu com uma pane global que inviabilizou seu uso por várias semanas. Como as atividades da universidade não podem parar, um servidor público recebeu a tarefa de processar todos os documentos dos cursos de graduação e pós-graduação do campus, recebendo, classificando e dando o encaminhamento para todos os processos. Coincidentemente, esse servidor era obcecado pela formalidade de documentos, pelo cumprimento das regras e pela beleza dos procedimentos administrativos: ele era um burocrata. Essa pessoa teria que receber documentos e encaminhá-los em processos de forma otimizada e, ao mesmo tempo, respeitar as regras administrativas da universidade. 
 
@@ -6,19 +7,19 @@ Esse burocrata precisa atender simultaneamente dez cursos da universidade, receb
 
 As regras de organização e despacho de processos precisam ser cumpridas e visam não misturar certos tipos de documentos, viabilizar análises jurídicas e encaminhar os processos para departamentos corretos. Considere as seguintes regras:
 
-(1) Um processo não pode conter Documentos de cursos de graduação e cursos de pósgraduação ao mesmo tempo quando for despachado. 
+**(1)** Um processo não pode conter Documentos de cursos de graduação e cursos de pósgraduação ao mesmo tempo quando for despachado. 
 
-(2) Um processo não pode misturar Documentos Administrativos e Documentos Acadêmicos, mas atas podem estar em qualquer processo. Assim, uma Norma não pode ser despachada junto de um Histórico no mesmo processo, por exemplo. 
+**(2)** Um processo não pode misturar Documentos Administrativos e Documentos Acadêmicos, mas atas podem estar em qualquer processo. Assim, uma Norma não pode ser despachada junto de um Histórico no mesmo processo, por exemplo. 
 
-(3) Um processo não pode ser despachado apenas com Atas. 
+**(3)** Um processo não pode ser despachado apenas com Atas. 
 
-(4) Uma Portaria ou um Edital com 100 ou mais páginas é um “documento substancial” e deve ser despachado em um processo sem qualquer outro documento junto. Contudo, Portarias e Editais que não sejam mais válidos podem ir junto de outros documentos mesmo que sejam substanciais.
+**(4)** Uma Portaria ou um Edital com 100 ou mais páginas é um “documento substancial” e deve ser despachado em um processo sem qualquer outro documento junto. Contudo, Portarias e Editais que não sejam mais válidos podem ir junto de outros documentos mesmo que sejam substanciais.
 
-(5) Diferentes Circulares e Ofícios só podem ser despachados no mesmo processo se tiverem um destinatário em comum. Por exemplo, um Ofício para “Ana Moura”, uma Circular para “Dulce Pontes” e “Ana Moura”, e uma Circular para “Ana Moura”, “António Variações” e “Amália Rodrigues” podem ser despachados juntos no mesmo processo, porque Ana Moura é o destinatário comum entre todos. 
+**(5)** Diferentes Circulares e Ofícios só podem ser despachados no mesmo processo se tiverem um destinatário em comum. Por exemplo, um Ofício para “Ana Moura”, uma Circular para “Dulce Pontes” e “Ana Moura”, e uma Circular para “Ana Moura”, “António Variações” e “Amália Rodrigues” podem ser despachados juntos no mesmo processo, porque Ana Moura é o destinatário comum entre todos. 
 
-(6) Diplomas só podem ser despachados junto de outros Diplomas, Certificados ou Atas. 
+**(6)** Diplomas só podem ser despachados junto de outros Diplomas, Certificados ou Atas. 
 
-(7) Atestados de diferentes categorias não podem estar em um mesmo processo. 
+**(7)** Atestados de diferentes categorias não podem estar em um mesmo processo. 
 
 Descumprir essas regras causa o aumento do estresse do burocrata. 
 
@@ -36,19 +37,20 @@ Você pode usar recursos de Inteligência Artificial (IA) para ajudar na constru
 
 Qualquer código gerado por IA que seja usado sem modificações ou com “modificações não significativas” deve ser indicado por meio de comentários. Por exemplo: 
 
-/* começo de código gerado por IA */ 
-int significadoDaVidaDoUniversoETudoMais; 
+## /* começo de código gerado por IA */ 
+int significadoDaVidaDoUniversoETudoMais
 significadoDaVidaDoUniversoETudoMais = 42; 
-/* fim de código gerado por IA */ 
+## /* fim de código gerado por IA */ 
 
 Exemplos de “modificações não significativas”: trocar nomes de variáveis e métodos, alterar formato ou estilo, modificar posições de linhas sem impacto na execução, substituir tipos de dados por seus equivalentes diretos, adicionar ou remover comentários ou código irrelevante, e outras coisas similares.
 
-PRIMEIRA TAREFA: 
+## PRIMEIRA TAREFA: 
 
 Criar a classe Documento e sua hierarquia de classes que representa adequadamente as características dos diferentes tipos de documentos. Essa hierarquia está representada no diagrama abaixo similar a UML. 
 
-OBS.: quadrados vermelhos vazados indicam visibilidade privada e círculos verdes indicam visibilidade pública. 
+**OBS.:** quadrados vermelhos vazados indicam visibilidade privada e círculos verdes indicam visibilidade pública. 
 
+<img Trabalho 1 - POO="Images/diagrama_uml.png" alt="diagrama_uml" width="1000">
 
 Os construtores das classes devem ser completos. A ordem dos parâmetros é a mesma ordem em que aparecem no diagrama UML, sendo que atributos de superclasses devem aparecer antes dos atributos da própria classe na sequência de parâmetros. 
 
@@ -58,7 +60,7 @@ Você deve incluir comentários para documentação JavaDoc para todas as classe
 
 Essa primeira tarefa é avaliada pelo professor conforme a rubrica do final desse documento.
 
-SEGUNDA TAREFA: 
+## SEGUNDA TAREFA: 
 
 Implementar o algoritmo para o burocrata despachar documentos com a maior eficiência possível, evitando aumentar seu estresse por descumprir regras administrativas ou por perder documentos de processos. 
 
@@ -76,14 +78,16 @@ Os testes do professor que avaliam erros de lógica fazem parte da avaliação d
 
 O resultado da competição NÃO faz parte da nota do trabalho, mas garantirá prêmios ou vantagens na componente curricular. A configuração exata do simulador que será usada na competição será revelada apenas no dia da competição, mas a fórmula exata para a calcular a eficiência será revelada nas próximas semanas. 
 
-OBSERVAÇÃO 1: esse trabalho pode ser feito individualmente ou em dupla. 
+**OBSERVAÇÃO 1:** esse trabalho pode ser feito individualmente ou em dupla. 
 
-OBSERVAÇÃO 2: o enunciado desse trabalho pode sofrer pequenas alterações ao longo dos próximos dias para promover pequenos ajustes que tornem a atividade mais adequada aos objetivos da componente curricular ou mais interessante para estudantes. 
+**OBSERVAÇÃO 2:** o enunciado desse trabalho pode sofrer pequenas alterações ao longo dos próximos dias para promover pequenos ajustes que tornem a atividade mais adequada aos objetivos da componente curricular ou mais interessante para estudantes. 
 
-OBSERVAÇÃO 3: dúvidas devem ser esclarecidas diretamente com o professor. Não assuma que suas hipóteses sobre o problema e a solução são verdadeiras, pois isso pode afetar o resultado dos testes do professor. 
+**OBSERVAÇÃO 3:** dúvidas devem ser esclarecidas diretamente com o professor. Não assuma que suas hipóteses sobre o problema e a solução são verdadeiras, pois isso pode afetar o resultado dos testes do professor. 
 
-OBSERVAÇÃO 4: pode ser necessário apresentar o trabalho ao professor em um horário extraclasse combinado previamente. Se você for escolhida ou escolhido para apresentar e acabar não apresentando, você não terá nota no trabalho 1.
+**OBSERVAÇÃO 4:** pode ser necessário apresentar o trabalho ao professor em um horário extraclasse combinado previamente. Se você for escolhida ou escolhido para apresentar e acabar não apresentando, você não terá nota no trabalho 1.
 
-RUBRICA DE AVALIAÇÃO 
+## RUBRICA DE AVALIAÇÃO 
 
 Verifique como seu trabalho será avaliado conforme os critérios estabelecidos abaixo. 
+
+<img Trabalho 1 - POO="Images/rubrica_de_avaliacao.png" alt="rubrica_de_avaliacao" width="1000">
