@@ -37,10 +37,10 @@ Você pode usar recursos de Inteligência Artificial (IA) para ajudar na constru
 
 Qualquer código gerado por IA que seja usado sem modificações ou com “modificações não significativas” deve ser indicado por meio de comentários. Por exemplo: 
 
-## /* começo de código gerado por IA */ 
+/* começo de código gerado por IA */ 
 int significadoDaVidaDoUniversoETudoMais
 significadoDaVidaDoUniversoETudoMais = 42; 
-## /* fim de código gerado por IA */ 
+/* fim de código gerado por IA */ 
 
 Exemplos de “modificações não significativas”: trocar nomes de variáveis e métodos, alterar formato ou estilo, modificar posições de linhas sem impacto na execução, substituir tipos de dados por seus equivalentes diretos, adicionar ou remover comentários ou código irrelevante, e outras coisas similares.
 
@@ -50,7 +50,7 @@ Criar a classe Documento e sua hierarquia de classes que representa adequadament
 
 **OBS.:** quadrados vermelhos vazados indicam visibilidade privada e círculos verdes indicam visibilidade pública. 
 
-!["Diagrama UML"](diagrama_uml.png)
+!["Diagrama UML"](diagrama_uml.png "Diagrama UML")
 
 Os construtores das classes devem ser completos. A ordem dos parâmetros é a mesma ordem em que aparecem no diagrama UML, sendo que atributos de superclasses devem aparecer antes dos atributos da própria classe na sequência de parâmetros. 
 
@@ -90,4 +90,4 @@ O resultado da competição NÃO faz parte da nota do trabalho, mas garantirá p
 
 Verifique como seu trabalho será avaliado conforme os critérios estabelecidos abaixo. 
 
-<img Images="rubrica_de_avaliacao.png" alt="rubrica_de_avaliacao" width="1000">
+!["Rubrica de Avaliação"](rubrica_de_avaliacao.png "Rubrica de Avaliação")
