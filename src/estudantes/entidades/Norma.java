@@ -13,4 +13,37 @@ public class Norma extends DocumentoAdministrativo{
         this.valido = valido;
         this.texto = texto;
     }
+
+    public int getNumero(){
+        return numero;
+    }
+
+    public boolean getValido(){
+        return valido;
+    }
+
+    public String getTexto(){
+        return texto;
+    }
+
+    public boolean equals(Object obj){ 
+        if(obj == null){
+            return false;
+        }
+
+        if(this == obj){
+            return true;
+        }
+
+        if(this.getClass() != obj.getClass()){
+            return false;
+        }
+
+        Norma norma = (Norma) obj;
+        if(this.numero == norma.numero && this.valido == norma.valido && this.texto.equals(norma.texto)){
+            return true;
+        } else {
+            return false;
+        }
+    }
 }

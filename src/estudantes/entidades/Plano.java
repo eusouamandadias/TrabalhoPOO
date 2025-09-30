@@ -11,4 +11,34 @@ public class Plano extends DocumentoAcademico{
         this.responsavel = responsavel;
         this.planejamento = planejamento;
     }
+
+    public String getResponsavel(){
+        return responsavel;
+    }
+
+    public String[] getPlanejamento(){
+        return planejamento;
+    }
+
+    
+    public boolean equals(Object obj){ 
+        if(obj == null){
+            return false;
+        }
+
+        if(this == obj){
+            return true;
+        }
+
+        if(this.getClass() != obj.getClass()){
+            return false;
+        }
+
+        Plano plano = (Plano) obj;
+        if(this.responsavel.equals(plano.responsavel) && this.planejamento.equals(plano.planejamento)){
+            return true;
+        } else{
+            return false;
+        }
+    }
 }

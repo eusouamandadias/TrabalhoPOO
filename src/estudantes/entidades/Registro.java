@@ -11,4 +11,33 @@ public class Registro extends DocumentoAcademico{
         this.estudante = estudante;
         this.matricula = matricula;
     }
+
+    public String getEstudante(){
+        return estudante;
+    }
+
+    public long getMatricula(){
+        return matricula;
+    }
+    
+    public boolean equals(Object obj){ 
+        if(obj == null){
+            return false;
+        }
+
+        if(this == obj){
+            return true;
+        }
+
+        if(this.getClass() != obj.getClass()){
+            return false;
+        }
+
+        Registro registro = (Registro) obj;
+        if(this.estudante.equals(registro.estudante) && this.matricula == registro.matricula){
+            return true;
+        } else{
+            return false;
+        }
+    }
 }

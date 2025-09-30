@@ -13,4 +13,37 @@ public class Ata extends Documento{
         this.texto = texto;
         this.presentes = presentes;
     }
+
+    public int getNumero(){
+        return numero;
+    }
+
+    public String getTexto(){
+        return texto;
+    }
+
+    public String[] getPresentes(){
+        return presentes;
+    }
+    
+    public boolean equals(Object obj){
+        if(obj == null){
+            return false;
+        }
+
+        if(this == obj){
+            return true;
+        }
+
+        if(this.getClass() != obj.getClass()){
+            return false;
+        }
+
+        Ata ata = (Ata) obj;
+        if(this.numero == ata.numero && this.texto.equals(ata.texto) && this.presentes.equals(ata.presentes)){
+            return true;
+        } else{
+            return false;
+        }
+    }
 }

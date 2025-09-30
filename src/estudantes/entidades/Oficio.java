@@ -9,4 +9,29 @@ public class Oficio extends Deliberacao{
         super(criador, codigoCurso, paginas, texto);
         this.destinatario = destinatario;
     }
+
+    public String getDestinatario(){
+        return destinatario;
+    }
+
+    public boolean equals(Object obj){
+        if(obj == null){
+            return false;
+        }
+
+        if(this == obj){
+            return true;
+        }
+
+        if(this.getClass() != obj.getClass()){
+            return false;
+        }
+
+        Oficio oficio = (Oficio) obj;
+        if(this.destinatario.equals(oficio.destinatario)){
+            return true;
+        } else{
+            return false;
+        }
+    }
 }

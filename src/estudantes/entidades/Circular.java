@@ -9,4 +9,29 @@ public class Circular extends Deliberacao{
         super(criador, codigoCurso, paginas, texto);
         this.destinatarios = destinatarios;
     }
+
+    public String[] getDestinatarios(){
+        return destinatarios;
+    }
+
+    public boolean equals(Object obj){
+        if(obj == null){
+            return false;
+        }
+
+        if(this == obj){
+            return true;
+        }
+
+        if(this.getClass() != obj.getClass()){
+            return false;
+        }
+
+        Circular circular = (Circular) obj;
+        if(this.destinatarios.equals(circular.destinatarios)){
+            return true;
+        } else{
+            return false;
+        }
+    }
 }
