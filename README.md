@@ -37,9 +37,12 @@ Você pode usar recursos de Inteligência Artificial (IA) para ajudar na constru
 
 Qualquer código gerado por IA que seja usado sem modificações ou com “modificações não significativas” deve ser indicado por meio de comentários. Por exemplo: 
 
-/* começo de código gerado por IA */ 
+/* começo de código gerado por IA */
+
 int significadoDaVidaDoUniversoETudoMais
+
 significadoDaVidaDoUniversoETudoMais = 42; 
+
 /* fim de código gerado por IA */ 
 
 Exemplos de “modificações não significativas”: trocar nomes de variáveis e métodos, alterar formato ou estilo, modificar posições de linhas sem impacto na execução, substituir tipos de dados por seus equivalentes diretos, adicionar ou remover comentários ou código irrelevante, e outras coisas similares.

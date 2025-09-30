@@ -13,7 +13,7 @@ import professor.entidades.*;
  * Os únicos métodos públicos devem ser: getEstresse, trabalhar, estressar e
  * estressarMuito.
  * 
- * @author coloque os nomes dos autores aqui
+ * @author Amanda Dias(2510101045) e Rafaela Pacheco(2510101040)
  */
 public class Burocrata {
     private int estresse = 0;
