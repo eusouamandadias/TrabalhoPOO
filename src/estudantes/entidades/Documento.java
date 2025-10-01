@@ -20,4 +20,36 @@ public abstract class Documento {
         this.paginas = paginas;
     }
     
+    public String getCriador(){
+        return criador;
+    }
+
+    public CodigoCurso getCodigoCurso(){
+        return codigoCurso;
+    }
+
+    public int getPaginas(){
+        return paginas;
+    }
+    
+    public boolean equals(Object obj){ 
+        if(obj == null){
+            return false;
+        }
+
+        if(this == obj){
+            return true;
+        }
+
+        if(this.getClass() != obj.getClass()){
+            return false;
+        }
+
+        Documento documento = (Documento) obj;
+        if(this.criador.equals(documento.criador) && this.codigoCurso == documento.codigoCurso && this.paginas == documento.paginas){
+            return true;
+        } else{
+            return false;
+        }
+    }
 }

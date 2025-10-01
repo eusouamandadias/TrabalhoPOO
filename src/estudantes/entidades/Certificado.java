@@ -9,4 +9,29 @@ public class Certificado extends Registro{
         super(criador, codigoCurso, paginas, autenticacao, estudante, matricula);
         this.descricao = descricao;
     }
+
+    public String getDescricao(){
+        return descricao;
+    }
+
+    public boolean equals(Object obj){ 
+        if(obj == null){
+            return false;
+        }
+
+        if(this == obj){
+            return true;
+        }
+
+        if(this.getClass() != obj.getClass()){
+            return false;
+        }
+
+        Certificado certificado = (Certificado) obj;
+        if(this.descricao.equals(certificado.descricao)){
+            return true;
+        } else{
+            return false;
+        }
+    }
 }

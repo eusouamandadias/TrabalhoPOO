@@ -30,6 +30,10 @@ public class Burocrata {
         this.mesa = m;
         this.universidade = u;
     }
+
+    public int getEstresse(){
+        return estresse;
+    }
     
     /**
      * Executa a lógica de criação e despacho dos processos.
@@ -59,6 +63,14 @@ public class Burocrata {
      * @see professor.entidades.Universidade#devolverDocumentoParaMonteDoCurso(estudantes.entidades.Documento, professor.entidades.CodigoCurso) 
      */
     public void trabalhar(){
+        
+    }
+
+    public void estressar(){
+
+    }
+
+    public void estressarMuito(){
         
     }
 }

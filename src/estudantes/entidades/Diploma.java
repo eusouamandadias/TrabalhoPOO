@@ -9,4 +9,29 @@ public class Diploma extends Certificado{
         super(criador, codigoCurso, paginas, autenticacao, estudante, matricula, descricao);
         this.habilitacao = habilitacao;
     }
+
+    public String getHabilitacao(){
+        return habilitacao;
+    }
+
+    public boolean equals(Object obj){ 
+        if(obj == null){
+            return false;
+        }
+
+        if(this == obj){
+            return true;
+        }
+
+        if(this.getClass() != obj.getClass()){
+            return false;
+        }
+
+        Diploma diploma = (Diploma) obj;
+        if(this.habilitacao.equals(diploma.habilitacao)){
+            return true;
+        } else{
+            return false;
+        }
+    }
 }

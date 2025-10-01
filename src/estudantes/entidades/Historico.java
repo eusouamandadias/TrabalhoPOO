@@ -11,4 +11,33 @@ public class Historico extends Registro{
         this.coeficiente = coeficiente;
         this.componentes = componentes;
     }
+
+    public double getCoeficiente(){
+        return coeficiente;
+    }
+
+    public String[] getComponentes(){
+        return componentes;
+    }
+    
+    public boolean equals(Object obj){ 
+        if(obj == null){
+            return false;
+        }
+
+        if(this == obj){
+            return true;
+        }
+
+        if(this.getClass() != obj.getClass()){
+            return false;
+        }
+
+        Historico historico = (Historico) obj;
+        if(this.coeficiente == historico.coeficiente && this.componentes.equals(historico.componentes)){
+            return true;
+        } else{
+            return false;
+        }
+    }
 }

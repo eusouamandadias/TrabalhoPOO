@@ -11,4 +11,33 @@ public class Atestado extends Registro{
         this.descricao = descricao;
         this.categoria = categoria;
     }
+
+    public String getDescricao(){
+        return descricao;
+    }
+
+    public String getCategoria(){
+        return categoria;
+    }
+    
+    public boolean equals(Object obj){ 
+        if(obj == null){
+            return false;
+        }
+
+        if(this == obj){
+            return true;
+        }
+
+        if(this.getClass() != obj.getClass()){
+            return false;
+        }
+
+        Atestado atestado = (Atestado) obj;
+        if(this.descricao.equals(atestado.descricao) && this.categoria.equals(atestado.categoria)){
+            return true;
+        } else{
+            return false;
+        }
+    }
 }
