@@ -2,6 +2,8 @@ package estudantes.entidades;
 
 import professor.entidades.CodigoCurso;
 
+import java.util.Arrays;
+
 public class Circular extends Deliberacao{
     private String[] destinatarios;
 
@@ -33,5 +35,9 @@ public class Circular extends Deliberacao{
         } else{
             return false;
         }
+    }
+
+    public int hashCode(){
+        return Arrays.hashCode(destinatarios);
     }
 }

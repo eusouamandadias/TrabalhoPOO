@@ -2,6 +2,8 @@ package estudantes.entidades;
 
 import professor.entidades.CodigoCurso;
 
+import java.util.Arrays;
+
 public class Edital extends Norma{
     private String[] responsaveis;
 
@@ -33,5 +35,10 @@ public class Edital extends Norma{
         } else{
             return false;
         }
+    }
+
+    public int hashCode(){
+        // Utiliza-se Arrays.hashCode() para vetores
+        return Arrays.hashCode(responsaveis);
     }
 }

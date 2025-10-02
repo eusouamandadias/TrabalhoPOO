@@ -2,6 +2,8 @@ package estudantes.entidades;
 
 import professor.entidades.CodigoCurso;
 
+import java.util.Objects;
+
 public class Registro extends DocumentoAcademico{
     private String estudante;
     private long matricula;
@@ -39,5 +41,9 @@ public class Registro extends DocumentoAcademico{
         } else{
             return false;
         }
+    }
+
+    public int hashCode(){
+        return Objects.hash(estudante, matricula);
     }
 }

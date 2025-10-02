@@ -2,6 +2,9 @@ package estudantes.entidades;
 
 import professor.entidades.CodigoCurso;
 
+import java.util.Objects;
+import java.util.Arrays;
+
 public class Plano extends DocumentoAcademico{
     private String responsavel;
     private String[] planejamento;
@@ -40,5 +43,9 @@ public class Plano extends DocumentoAcademico{
         } else{
             return false;
         }
+    }
+
+    public int hashCode(){
+        return Objects.hash(responsavel, Arrays.hashCode(planejamento));
     }
 }

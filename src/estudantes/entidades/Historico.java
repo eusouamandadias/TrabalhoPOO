@@ -2,6 +2,9 @@ package estudantes.entidades;
 
 import professor.entidades.CodigoCurso;
 
+import java.util.Objects;
+import java.util.Arrays;
+
 public class Historico extends Registro{
     private double coeficiente;
     private String[] componentes;
@@ -39,5 +42,9 @@ public class Historico extends Registro{
         } else{
             return false;
         }
+    }
+
+    public int hashCode(){
+        return Objects.hash(coeficiente, Arrays.hashCode(componentes));
     }
 }

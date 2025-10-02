@@ -2,6 +2,9 @@ package estudantes.entidades;
 
 import professor.entidades.CodigoCurso;
 
+import java.util.Objects;
+import java.util.Arrays;
+
 public class Ata extends Documento{
     private int numero;
     private String texto;
@@ -45,5 +48,9 @@ public class Ata extends Documento{
         } else{
             return false;
         }
+    }
+
+    public int hashCode(){
+        return Objects.hash(numero, texto, Arrays.hashCode(presentes));
     }
 }

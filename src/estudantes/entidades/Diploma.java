@@ -2,6 +2,8 @@ package estudantes.entidades;
 
 import professor.entidades.CodigoCurso;
 
+import java.util.Objects;
+
 public class Diploma extends Certificado{
     private String habilitacao;
 
@@ -33,5 +35,9 @@ public class Diploma extends Certificado{
         } else{
             return false;
         }
+    }
+
+    public int hashCode(){
+        return Objects.hash(habilitacao);
     }
 }

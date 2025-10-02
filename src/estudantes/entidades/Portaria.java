@@ -2,6 +2,8 @@ package estudantes.entidades;
 
 import professor.entidades.CodigoCurso;
 
+import java.util.Objects;
+
 public class Portaria extends Norma{
     private int anoInicio;
     
@@ -33,5 +35,9 @@ public class Portaria extends Norma{
         } else{
             return false;
         }
+    }
+
+    public int hashCode(){
+        return Objects.hash(anoInicio);
     }
 }

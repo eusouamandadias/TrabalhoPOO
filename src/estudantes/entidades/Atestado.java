@@ -2,6 +2,8 @@ package estudantes.entidades;
 
 import professor.entidades.CodigoCurso;
 
+import java.util.Objects;
+
 public class Atestado extends Registro{
     private String descricao;
     private String categoria;
@@ -39,5 +41,9 @@ public class Atestado extends Registro{
         } else{
             return false;
         }
+    }
+
+    public int hashCode(){
+        return Objects.hash(descricao, categoria);
     }
 }

@@ -2,6 +2,8 @@ package estudantes.entidades;
 
 import professor.entidades.CodigoCurso;
 
+import java.util.Objects;
+
 public class Norma extends DocumentoAdministrativo{
     private int numero;
     private boolean valido;
@@ -45,5 +47,9 @@ public class Norma extends DocumentoAdministrativo{
         } else {
             return false;
         }
+    }
+
+    public int hashCode(){
+        return Objects.hash(numero, valido, texto);
     }
 }

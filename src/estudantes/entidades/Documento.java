@@ -2,6 +2,8 @@ package estudantes.entidades;
 
 import professor.entidades.CodigoCurso;
 
+import java.util.Objects;
+
 /**
  * Classe que representa um documento genérico.
  * <br><br>
@@ -52,4 +54,20 @@ public abstract class Documento {
             return false;
         }
     }
+
+    public int hashCode(){
+        return Objects.hash(criador, codigoCurso, paginas);
+    }
+/* 
+    // Outra forma de fazer o equals:
+    public boolean equals(Object o){
+        if(this == o) return true;
+        if(o == null || this.getClass() != o.getClass()) return false;
+
+        Documento documento = (Documento) o;
+        // Para usar o Objects aqui e no método hashCode precisa importar java.util.Objects;
+        return Objects.equals(criador, documento.criador) && codigoCurso == documento.codigoCurso && paginas == documento.paginas;
+        // Outra forma sem usar o Objects:
+        // return this.criador.equals(documento.criador) && this.codigoCurso == documento.codigoCurso && this.paginas == documento.paginas;
+    } */
 }

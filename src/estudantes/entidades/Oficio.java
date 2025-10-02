@@ -2,6 +2,8 @@ package estudantes.entidades;
 
 import professor.entidades.CodigoCurso;
 
+import java.util.Objects;
+
 public class Oficio extends Deliberacao{
     private String destinatario;
 
@@ -33,5 +35,9 @@ public class Oficio extends Deliberacao{
         } else{
             return false;
         }
+    }
+
+    public int hashCode(){
+        return Objects.hash(destinatario);
     }
 }
