@@ -1,8 +1,9 @@
 package estudantes.entidades;
 
 import professor.entidades.CodigoCurso;
-
 import java.util.Arrays;
+
+//@author Amanda Dias(2510101045) e Rafaela Pacheco(2510101040)
 
 public class Edital extends Norma{
     private String[] responsaveis;

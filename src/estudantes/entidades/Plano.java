@@ -1,9 +1,10 @@
 package estudantes.entidades;
 
 import professor.entidades.CodigoCurso;
-
 import java.util.Objects;
 import java.util.Arrays;
+
+//@author Amanda Dias(2510101045) e Rafaela Pacheco(2510101040)
 
 public class Plano extends DocumentoAcademico{
     private String responsavel;
