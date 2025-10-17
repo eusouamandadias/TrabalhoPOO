@@ -5,9 +5,8 @@ import professor.entidades.CodigoCurso;
 import java.util.Objects;
 
 /**
- * Classe que representa um documento genérico.
+ * Classe abstrata que representa um documento genérico.
  * <br><br>
- * <strong>Seu trabalho começa aqui...</strong>
  * 
  * @author Amanda Dias (2510101045) e Rafaela Pacheco (2510101040)
  */
