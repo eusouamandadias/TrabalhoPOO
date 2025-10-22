@@ -7,16 +7,11 @@ import professor.entidades.*;
 
 /**
  * Classe que traz a lógica do algoritmo de organização e despacho de processos.
- * <br>
- * <br>
- * Você pode incluir novos atributos e métodos nessa classe para criar
- * lógicas mais complexas para o gerenciamento da organização e despacho de
- * processos, mas esses <strong>atributos e métodos devem ser todos
- * privados</strong> e eles não serão invocados diretamente pelo simulador.
- * <br>
- * <br>
- * Os únicos métodos públicos devem ser: getEstresse, trabalhar, estressar e
- * estressarMuito.
+ * <br><br>
+ * A estratégia implementada utiliza um sistema de "slots" para pré-definir
+ * o tipo de documento que cada processo na mesa aceitará, com base em
+ * probabilidades. Isso visa otimizar a organização e evitar a violação das
+ * regras da secretaria.
  * 
  * @author Amanda Dias(2510101045) e Rafaela Pacheco(2510101040)
  */
@@ -59,10 +54,23 @@ public class Burocrata {
         }
     }
 
+    /**
+     * Retorna o nível de estresse atual do burocrata.
+     * @return valor inteiro de estresse.
+     */
     public int getEstresse() {
         return estresse;
     }
 
+    /**
+     * Define ou redefine o "slot" de um processo.
+     * <br><br>
+     * Um slot é composto pelo nível do curso (GRAD/POS) e pelo tipo de documento
+     * (ex: "atestado", "documento_substancial").
+     * A redefinição ocorre se o processo é novo (ainda não está no mapa) ou
+     * se atingiu o limite de ociosidade.
+     * @param processo 
+     */
     private void definirSlotProcesso(Processo processo) {
         double random = Math.random();
 
@@ -117,6 +125,15 @@ public class Burocrata {
         }
     }
 
+    /**
+     * Verifica se um documento é compatível com o slot pré-definido para um processo.
+     * <br><br>
+     * Delega a verificação para métodos auxiliares (verificarSlot*) com base no
+     * tipo de slot.
+     * @param documento
+     * @param processo
+     * @return true se o documento for compatível, false caso contrário.
+     */
     private boolean verificarCompatibilidadeDocumentoProcesso(Documento documento, Processo processo) {
         String[] slot = slotProcessos.get(processo);
 
@@ -145,6 +162,17 @@ public class Burocrata {
 
     }
 
+    /**
+     * Verifica a compatibilidade para o slot "atestado".
+     * <br><b>
+     * Regra (7):
+     * </b> 
+     * Aceita apenas Atestados e todos devem ser da mesma
+     * categoria.
+     * @param processo
+     * @param documento
+     * @return true se compatível, false caso contrário.
+     */
     private boolean verificarSlotAtestado(Processo processo, Documento documento) {
         // Verificando se o documento é um atestado e se não for, retorna false
         if (!(documento instanceof Atestado)) {
@@ -168,18 +196,65 @@ public class Burocrata {
         return true;
     }
 
+    /**
+     * Verifica a compatibilidade para o slot "diploma_certificado_ata".
+     * <br><b>
+     * Regra (6):
+     * </b> 
+     * Aceita apenas Diplomas, Certificados ou Atas.
+     * @param processo
+     * @param documento
+     * @return true se compatível, false caso contrário.
+     */
     private boolean verificarSlotDiplomaCertificadoAta(Processo processo, Documento documento) {
         return documento instanceof Diploma || documento instanceof Certificado || documento instanceof Ata;
     }
 
+    /**
+     * Verifica a compatibilidade para o slot "documento_substancial".
+     * <br><b>
+     * Regra (4):
+     * </b> 
+     * Aceita apenas Portarias ou Editais com 100+ páginas.
+     * (A regra de validade é checada na Secretaria).
+     * @param processo
+     * @param documento
+     * @return true se compatível, false caso contrário.
+     */
     private boolean verificarSlotDocumentoSubstancial(Processo processo, Documento documento) {
         return (documento instanceof Portaria || documento instanceof Edital) && documento.getPaginas() >= 100;
     }
 
+    /**
+     * Verifica a compatibilidade para o slot "documento_academico".
+     * <br><b>
+     * Regra (2):
+     * </b> 
+     * Aceita apenas documentos acadêmicos (neste caso, Histórico
+     * ou Plano, já que Atestado e Diploma/Certificado têm slots próprios).
+     * @param processo
+     * @param documento
+     * @return true se compatível, false caso contrário.
+     */
     private boolean verificarSlotDocumentoAcademico(Processo processo, Documento documento) {
         return documento instanceof Historico || documento instanceof Plano;
     }
 
+    /**
+     * Verifica a compatibilidade para o slot "documento_administrativo".
+     * <br><b>
+     * Regra (2):
+     * </b> 
+     * Aceita apenas documentos administrativos.
+     * <br><b>
+     * Regra (5):
+     * </b> 
+     * Se o documento for Circular ou Ofício, verifica se possui
+     * um destinatário em comum com outros Circulares/Ofícios já no processo.
+     * @param processo
+     * @param documento
+     * @return true se compatível, false caso contrário.
+     */
     private boolean verificarSlotDocumentoAdministrativo(Processo processo, Documento documento) {
         if (!(documento instanceof Edital) && !(documento instanceof Portaria) && !(documento instanceof Circular)
                 && !(documento instanceof Oficio) && !(documento instanceof Norma)) {
@@ -238,6 +313,9 @@ public class Burocrata {
         return true;
     }
 
+    /**
+     * Calcula e imprime no console a eficiência do burocrata.
+     */
     private void mostrarEficiencia() {
         double eficiencia;
         int documentosDespachados = universidade.contarDocumentosDespachados();
@@ -254,27 +332,22 @@ public class Burocrata {
 
     /**
      * Executa a lógica de criação e despacho dos processos.
-     * <br>
-     * <br>
+     * <br><br>
      * Esse método é o único método de controle invocado durante a simulação
      * da universidade.
-     * <br>
-     * <br>
+     * <br><br>
      * Aqui podem ser feitas todas as verificações sobre os documentos nos
      * montes dos cursos e dos processos abertos na mesa do Burocrata. A partir
      * dessas informações, você pode colocar documentos nos processos abertos
      * e despachar os processos para a secretaria acadêmica.
-     * <br>
-     * <br>
+     * <br><br>
      * Cuidado com a complexidade do seu algoritmo, porque se ele demorar muito
      * serão criados menos documentos na sua execução e sua produtividade geral
      * vai cair.
-     * <br>
-     * <br>
+     * <br><br>
      * Esse método será chamado a cada 100 milissegundos pelo simulador da
      * universidade.
-     * <br>
-     * <br>
+     * <br><br>
      * <strong>O burocrata não pode manter documentos com ele</strong> depois
      * que o método trabalhar terminar de executar, ou seja, você deve devolver
      * para os montes dos cursos todos os documentos que você removeu dos montes
@@ -358,11 +431,22 @@ public class Burocrata {
 
     }
 
+    /**
+     * Aumenta o estresse do burocrata em 1 ponto.
+     * <br><br>
+     * Chamado pela Secretaria quando uma regra (exceto limite de páginas) é
+     * violada.
+     */
     public void estressar() {
         this.estresse++;
 
     }
 
+    /**
+     * Aumenta o estresse do burocrata em 10 pontos.
+     * <br><br>
+     * Chamado pela Secretaria quando um processo excede o limite de páginas.
+     */
     public void estressarMuito() {
         this.estresse += 10;
 

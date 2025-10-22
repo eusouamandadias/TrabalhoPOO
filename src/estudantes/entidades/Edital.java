@@ -3,7 +3,12 @@ package estudantes.entidades;
 import professor.entidades.CodigoCurso;
 
 import java.util.Arrays;
+import java.util.Objects;
 
+/**
+ * Classe que representa um Edital.
+ * @author Amanda Dias (2510101045) e Rafaela Pacheco (2510101040)
+ */
 public class Edital extends Norma{
     private String[] responsaveis;
 
@@ -12,6 +17,10 @@ public class Edital extends Norma{
         this.responsaveis = responsaveis;
     }
 
+    /**
+     * Retorna o vetor de nomes dos responsáveis.
+     * @return vetor de nomes.
+     */
     public String[] getResponsaveis(){
         return responsaveis;
     }
@@ -30,7 +39,7 @@ public class Edital extends Norma{
         }
 
         Edital edital = (Edital) obj;
-        if(this.responsaveis.equals(edital.responsaveis)){
+        if(Arrays.equals(this.responsaveis, edital.responsaveis)){
             return true;
         } else{
             return false;
@@ -38,7 +47,6 @@ public class Edital extends Norma{
     }
 
     public int hashCode(){
-        // Utiliza-se Arrays.hashCode() para vetores
-        return Arrays.hashCode(responsaveis);
+        return Objects.hash(super.hashCode(), Arrays.hashCode(responsaveis));
     }
 }

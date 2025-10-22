@@ -4,6 +4,10 @@ import professor.entidades.CodigoCurso;
 
 import java.util.Objects;
 
+/**
+ * Classe que representa uma deliberação.
+ * @author Amanda Dias (2510101045) e Rafaela Pacheco (2510101040)
+ */
 public class Deliberacao extends DocumentoAdministrativo{
     private String texto;
 
@@ -12,6 +16,10 @@ public class Deliberacao extends DocumentoAdministrativo{
         this.texto = texto;
     }
 
+    /**
+     * Retorna o texto da deliberação.
+     * @return texto da deliberação.
+     */
     public String getTexto(){
         return texto;
     }
@@ -38,6 +46,6 @@ public class Deliberacao extends DocumentoAdministrativo{
     }
 
     public int hashCode(){
-        return Objects.hash(texto);
+        return Objects.hash(super.hashCode(), texto);
     }
 }

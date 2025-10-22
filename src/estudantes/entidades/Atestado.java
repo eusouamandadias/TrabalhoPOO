@@ -4,6 +4,10 @@ import professor.entidades.CodigoCurso;
 
 import java.util.Objects;
 
+/**
+ * Classe que representa um Atestado.
+ * @author Amanda Dias (2510101045) e Rafaela Pacheco (2510101040)
+ */
 public class Atestado extends Registro{
     private String descricao;
     private String categoria;
@@ -14,10 +18,18 @@ public class Atestado extends Registro{
         this.categoria = categoria;
     }
 
+    /**
+     * Retorna a descrição do atestado.
+     * @return descrição do atestado.
+     */
     public String getDescricao(){
         return descricao;
     }
 
+    /**
+     * Retorna a categoria do atestado.
+     * @return categoria do atestado.
+     */
     public String getCategoria(){
         return categoria;
     }
@@ -44,6 +56,6 @@ public class Atestado extends Registro{
     }
 
     public int hashCode(){
-        return Objects.hash(descricao, categoria);
+        return Objects.hash(super.hashCode(), descricao, categoria);
     }
 }

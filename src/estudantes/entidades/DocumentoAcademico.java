@@ -4,6 +4,10 @@ import professor.entidades.CodigoCurso;
 
 import java.util.Objects;
 
+/**
+ * Classe que representa um documento acadêmico, onde este requer autenticação.
+ * @author Amanda Dias (2510101045) e Rafaela Pacheco (2510101040)
+ */
 public class DocumentoAcademico extends Documento{
     private long autenticacao;
 
@@ -12,6 +16,10 @@ public class DocumentoAcademico extends Documento{
         this.autenticacao = autenticacao;
     }
 
+    /**
+     * Retorna o código de autenticação do documento.
+     * @return código de autenticação.
+     */
     public long getAutenticacao(){
         return autenticacao;
     }
@@ -38,6 +46,6 @@ public class DocumentoAcademico extends Documento{
     }
 
     public int hashCode(){
-        return Objects.hash(autenticacao);
+        return Objects.hash(super.hashCode(), autenticacao);
     }
 }

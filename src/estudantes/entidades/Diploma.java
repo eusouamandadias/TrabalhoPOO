@@ -4,6 +4,10 @@ import professor.entidades.CodigoCurso;
 
 import java.util.Objects;
 
+/**
+ * Classe que representa um Diploma.
+ * @author Amanda Dias (2510101045) e Rafaela Pacheco (2510101040)
+ */
 public class Diploma extends Certificado{
     private String habilitacao;
 
@@ -12,6 +16,10 @@ public class Diploma extends Certificado{
         this.habilitacao = habilitacao;
     }
 
+    /**
+     * Retorna a habilitação do diploma.
+     * @return habilitação do diploma.
+     */
     public String getHabilitacao(){
         return habilitacao;
     }
@@ -38,6 +46,6 @@ public class Diploma extends Certificado{
     }
 
     public int hashCode(){
-        return Objects.hash(habilitacao);
+        return Objects.hash(super.hashCode(), habilitacao);
     }
 }

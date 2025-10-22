@@ -4,6 +4,10 @@ import professor.entidades.CodigoCurso;
 
 import java.util.Objects;
 
+/**
+ * Classe que representa uma Norma.
+ * @author Amanda Dias (2510101045) e Rafaela Pacheco (2510101040)
+ */
 public class Norma extends DocumentoAdministrativo{
     private int numero;
     private boolean valido;
@@ -16,14 +20,26 @@ public class Norma extends DocumentoAdministrativo{
         this.texto = texto;
     }
 
+    /**
+     * Retorna o número da norma.
+     * @return número da norma.
+     */
     public int getNumero(){
         return numero;
     }
 
+    /**
+     * Verifica se a norma é válida.
+     * @return true se a norma for válida, false caso contrário.
+     */
     public boolean getValido(){
         return valido;
     }
 
+    /**
+     * Retorna o texto da norma.
+     * @return texto da norma.
+     */
     public String getTexto(){
         return texto;
     }
@@ -50,6 +66,6 @@ public class Norma extends DocumentoAdministrativo{
     }
 
     public int hashCode(){
-        return Objects.hash(numero, valido, texto);
+        return Objects.hash(super.hashCode(), numero, valido, texto);
     }
 }
