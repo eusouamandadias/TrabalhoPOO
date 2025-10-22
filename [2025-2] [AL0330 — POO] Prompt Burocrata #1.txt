@@ -1,3 +1,5 @@
+Este foi um prompt criado para descrever o contexto do trabalho prático 1 da disciplina de Programação Orientada a Objetos. Dessa forma, conseguimos fazer perguntas mais específicas sobre o trabalho.
+
 Estou no segundo semestre da faculdade, cursando Bacharelado em Engenharia de Software. Nesse momento, estou cursando a disciplina de Programação Orientada a Objetos, onde estamos aprendendo sobre os conceitos de herança, encapsulamento, polimorfismo, abstração, sobrecarga, sobrescrita, classes abstratas e interfaces, entre outros. 
 
 O trabalho 1 da disciplina consiste em implementar um sistema para um Burocrata de uma universidade despachar documentos em processos. Além disso, há várias regras que devem ser seguidas, como o fato de que, por exemplo, atas não podem ir sozinhas em um processo, deve haver no mínimo algum outro documento junto com a ata.
@@ -2129,7 +2131,33 @@ Dadas todas essas informações, a minha ideia é que você me ajude como se fos
 
 **IMPORTANTE:** Eu não quero que você me dê a resposta pronta, eu quero que você me guie no processo de entendimento e resolução do problema.
 
+===============
+==== IDEIA ====
+===============
+Temos que implementar a lógica do método trabalhar() da classe Burocrata de modo a atingir o objetivo do problema, que é maximizar a eficiência. A eficiência é definida como:
+
+Eficiência = ((Documentos Despachados / Processos Despachados) * (Documentos Despachados / Documentos Criados)) / ((Estresse + 1)**(1/2))
+
+Ou seja:
+1. Maximizar a quantidade de documentos despachados por processo.
+    => O racional é que não queremos ficar toda hora despachando processos com poucos documentos.
+2. Maximizar a quantidade de documentos despachados em relação à quantidade de documentos criados.
+    => O racional é que não queremos deixar documentos parados na mesa do burocrata por muito tempo.
+3. Minimizar o estresse do burocrata.
+    => O racional é que queremos um burocrata feliz, que não cometa erros por estar estressado.
+
+A lógica que pensei foi a seguinte:
+1. Definir um tipo para cada processo (graduação ou pós-graduação).
+2. Definir um slot (ou espaço) para cada processo, de modo a acomodar as regras institucionais.
+
+O passo a passo é:
+**Passo 1.** Para cada processo aberto, escolher se este será de graduação ou pós-graduação.
+**Passo 2.** Para cada processo aberto, definir o tipo de slot.
+**Passo 3.** Para cada processo aberto, percorrer os montes de documentos dos cursos e, se for possível, pegar documentos para colocar no processo, respeitando as regras.
+**Passo 4.** Verificar se algum processo pode ser despachado (respeitando as regras) ou se pode ter seu slot alterado.
+
 =================
-==== DÚVIDAS ====
+=== PERGUNTAS ===
 =================
-A minha primeira dúvida é: Tudo começa pelo método burocrata.trabalhar()?
+1. Você acha que essa lógica faz sentido para atingir o objetivo do problema?
+2. Como eu poderia criar essa estrutura de slots para os processos?
