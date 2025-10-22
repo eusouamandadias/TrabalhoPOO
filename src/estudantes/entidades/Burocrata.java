@@ -11,7 +11,8 @@ import professor.entidades.*;
  * <br>
  * A estratégia implementada utiliza um sistema de "slots" para pré-definir
  * o tipo de documento que cada processo na mesa aceitará, com base em
- * probabilidades. Isso visa otimizar a organização e evitar a violação das
+ * probabilidades criadas por nós, a partir da observação geral do projeto.
+ * Isso visa otimizar a organização e evitar a violação das
  * regras da secretaria.
  * 
  * @author Amanda Dias(2510101045) e Rafaela Pacheco(2510101040)
@@ -24,9 +25,15 @@ public class Burocrata {
     private Map<Processo, String[]> slotProcessos = new HashMap<>();
     private Map<Processo, Integer> contadoresOciosidade = new HashMap<>();
 
+    // Probabilidades para definição dos slots
+    // Como definimos essas probabilidades:
+    // Observamos que a maioria dos documentos são de graduação, visto que temos
+    // 7/10 cursos.
+    // Portanto, definimos uma probabilidade maior para processos de graduação.
     final double PROB_GRADUACAO = 0.7;
     final double PROB_POS_GRADUACAO = 0.3;
 
+    // Probabilidades para tipos de documentos
     final double PROB_DOC_ADMINISTRATIVO = 0.45;
     final double PROB_DOC_ACADEMICO = 0.25;
     final double PROB_DIPLOMA_CERTIFICADO_ATA = 0.15;
@@ -72,6 +79,11 @@ public class Burocrata {
      * (ex: "atestado", "documento_substancial").
      * A redefinição ocorre se o processo é novo (ainda não está no mapa) ou
      * se atingiu o limite de ociosidade.
+     * <b>
+     * Regra (1):
+     * </b>
+     * Um processo não pode conter Documentos de cursos de graduação e
+     * cursos de pós-graduação ao mesmo tempo quando for despachado.
      * 
      * @param processo
      */
@@ -95,9 +107,19 @@ public class Burocrata {
             } else {
                 slot[0] = "POS_GRADUACAO";
             }
+
             /* começo de código gerado por IA */
 
+            // Tivemos dificuldade em definir as probabilidades para os tipos de documentos,
+            // então pedimos para o ChatGPT.
+
+            // Cálculo soma as probabilidades anteriores para criar "limites" ou "tetos"
+            // sequenciais, permitindo que o
+            // código verifique de forma eficiente em qual faixa de probabilidade o número
+            // aleatório se encaixa, da menor para a maior.
+
             // Definindo o tipo de slot reservado para o processo
+
             // 5% de chance
             if (random < PROB_DOC_SUBSTANCIAL) {
                 slot[1] = "documento_substancial";
