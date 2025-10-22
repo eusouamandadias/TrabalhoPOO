@@ -3,8 +3,10 @@ package estudantes.entidades;
 import professor.entidades.CodigoCurso;
 import java.util.Objects;
 
-//@author Amanda Dias(2510101045) e Rafaela Pacheco(2510101040)
-
+/**
+ * Classe que representa uma Portaria.
+ * @author Amanda Dias (2510101045) e Rafaela Pacheco (2510101040)
+ */
 public class Portaria extends Norma{
     private int anoInicio;
     
@@ -13,6 +15,10 @@ public class Portaria extends Norma{
         this.anoInicio = anoInicio;
     }
 
+    /**
+     * Retorna o ano de início.
+     * @return ano de início.
+     */
     public int getAnoInicio(){
         return anoInicio;
     }
@@ -39,6 +45,6 @@ public class Portaria extends Norma{
     }
 
     public int hashCode(){
-        return Objects.hash(anoInicio);
+        return Objects.hash(super.hashCode(), anoInicio);
     }
 }

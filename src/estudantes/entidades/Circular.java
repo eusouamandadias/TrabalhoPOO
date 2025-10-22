@@ -2,9 +2,12 @@ package estudantes.entidades;
 
 import professor.entidades.CodigoCurso;
 import java.util.Arrays;
+import java.util.Objects;
 
-//@author Amanda Dias(2510101045) e Rafaela Pacheco(2510101040)
-
+/**
+ * Classe que representa uma Circular.
+ * @author Amanda Dias (2510101045) e Rafaela Pacheco (2510101040)
+ */
 public class Circular extends Deliberacao{
     private String[] destinatarios;
 
@@ -13,6 +16,10 @@ public class Circular extends Deliberacao{
         this.destinatarios = destinatarios;
     }
 
+    /**
+     * Retorna o vetor de nomes dos destinatários.
+     * @return nomes dos destinatários.
+     */
     public String[] getDestinatarios(){
         return destinatarios;
     }
@@ -31,7 +38,7 @@ public class Circular extends Deliberacao{
         }
 
         Circular circular = (Circular) obj;
-        if(this.destinatarios.equals(circular.destinatarios)){
+        if(Arrays.equals(this.destinatarios, circular.destinatarios)){
             return true;
         } else{
             return false;
@@ -39,6 +46,6 @@ public class Circular extends Deliberacao{
     }
 
     public int hashCode(){
-        return Arrays.hashCode(destinatarios);
+        return Objects.hash(super.hashCode(), Arrays.hashCode(destinatarios));
     }
 }

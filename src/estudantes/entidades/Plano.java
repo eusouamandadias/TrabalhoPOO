@@ -4,8 +4,10 @@ import professor.entidades.CodigoCurso;
 import java.util.Objects;
 import java.util.Arrays;
 
-//@author Amanda Dias(2510101045) e Rafaela Pacheco(2510101040)
-
+/**
+ * Classe que representa um Plano.
+ * @author Amanda Dias (2510101045) e Rafaela Pacheco (2510101040)
+ */
 public class Plano extends DocumentoAcademico{
     private String responsavel;
     private String[] planejamento;
@@ -16,10 +18,18 @@ public class Plano extends DocumentoAcademico{
         this.planejamento = planejamento;
     }
 
+    /**
+     * Retorna o nome do responsável.
+     * @return nome do responsável.
+     */
     public String getResponsavel(){
         return responsavel;
     }
 
+    /**
+     * Retorna o vetor de planejamento.
+     * @return planejamentos.
+     */
     public String[] getPlanejamento(){
         return planejamento;
     }
@@ -39,7 +49,7 @@ public class Plano extends DocumentoAcademico{
         }
 
         Plano plano = (Plano) obj;
-        if(this.responsavel.equals(plano.responsavel) && this.planejamento.equals(plano.planejamento)){
+        if(this.responsavel.equals(plano.responsavel) && Arrays.equals(this.planejamento, plano.planejamento)){
             return true;
         } else{
             return false;
@@ -47,6 +57,6 @@ public class Plano extends DocumentoAcademico{
     }
 
     public int hashCode(){
-        return Objects.hash(responsavel, Arrays.hashCode(planejamento));
+        return Objects.hash(super.hashCode(), responsavel, Arrays.hashCode(planejamento));
     }
 }

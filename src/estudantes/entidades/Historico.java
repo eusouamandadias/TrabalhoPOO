@@ -4,8 +4,10 @@ import professor.entidades.CodigoCurso;
 import java.util.Objects;
 import java.util.Arrays;
 
-//@author Amanda Dias(2510101045) e Rafaela Pacheco(2510101040)
-
+/**
+ * Classe que representa um Histórico escolar.
+ * @author Amanda Dias (2510101045) e Rafaela Pacheco (2510101040)
+ */
 public class Historico extends Registro{
     private double coeficiente;
     private String[] componentes;
@@ -16,10 +18,18 @@ public class Historico extends Registro{
         this.componentes = componentes;
     }
 
+    /**
+     * Retorna o coeficiente de rendimento.
+     * @return coeficiente de rendimento.
+     */
     public double getCoeficiente(){
         return coeficiente;
     }
 
+    /**
+     * Retorna o vetor de nomes dos componentes curriculares.
+     * @return nomes dos componentes curriculares.
+     */
     public String[] getComponentes(){
         return componentes;
     }
@@ -38,7 +48,7 @@ public class Historico extends Registro{
         }
 
         Historico historico = (Historico) obj;
-        if(this.coeficiente == historico.coeficiente && this.componentes.equals(historico.componentes)){
+        if(this.coeficiente == historico.coeficiente && Arrays.equals(this.componentes, historico.componentes)){
             return true;
         } else{
             return false;
@@ -46,6 +56,6 @@ public class Historico extends Registro{
     }
 
     public int hashCode(){
-        return Objects.hash(coeficiente, Arrays.hashCode(componentes));
+        return Objects.hash(super.hashCode(), coeficiente, Arrays.hashCode(componentes));
     }
 }

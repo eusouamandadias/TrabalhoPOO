@@ -3,8 +3,10 @@ package estudantes.entidades;
 import professor.entidades.CodigoCurso;
 import java.util.Objects;
 
-//@author Amanda Dias(2510101045) e Rafaela Pacheco(2510101040)
-
+/**
+ * Classe que representa um Ofício.
+ * @author Amanda Dias (2510101045) e Rafaela Pacheco (2510101040)
+ */
 public class Oficio extends Deliberacao{
     private String destinatario;
 
@@ -13,6 +15,10 @@ public class Oficio extends Deliberacao{
         this.destinatario = destinatario;
     }
 
+    /**
+     * Retorna o nome do destinatário do ofício.
+     * @return nome do destinatário.
+     */
     public String getDestinatario(){
         return destinatario;
     }
@@ -39,6 +45,6 @@ public class Oficio extends Deliberacao{
     }
 
     public int hashCode(){
-        return Objects.hash(destinatario);
+        return Objects.hash(super.hashCode(), destinatario);
     }
 }

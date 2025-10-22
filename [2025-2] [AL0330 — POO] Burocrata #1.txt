@@ -1,0 +1,2135 @@
+Estou no segundo semestre da faculdade, cursando Bacharelado em Engenharia de Software. Nesse momento, estou cursando a disciplina de Programação Orientada a Objetos, onde estamos aprendendo sobre os conceitos de herança, encapsulamento, polimorfismo, abstração, sobrecarga, sobrescrita, classes abstratas e interfaces, entre outros. 
+
+O trabalho 1 da disciplina consiste em implementar um sistema para um Burocrata de uma universidade despachar documentos em processos. Além disso, há várias regras que devem ser seguidas, como o fato de que, por exemplo, atas não podem ir sozinhas em um processo, deve haver no mínimo algum outro documento junto com a ata.
+
+Além disso, o professor já nos forneceu o código base pronto com as classes abaixo:
+
+<classes-base>
+=> CodigoCurso
+=> Curso
+=> Mesa
+=> Processo
+=> Secretaria
+=> Universidade
+=> SimuladorEmTexto com a classe principal do sistema.
+</classes-base>
+
+Nós tivemos que implementar as seguintes classes de um diagrama UML fornecido pelo professor, que representam a hierarquia de documentos que o Burocrata deve despachar:
+<classes-implentadas-para-o-trabalho>
+=> Burocrata (falta implementar)
+    -> Atributos:
+        - estresse (int)
+        - mesa (Mesa)
+        - universidade (Universidade)
+    -> Métodos que o professor pediu para implementar:
+        - Construtor mesa, universidade
+        - getEstresse (int)
+        - trabalhar (void)
+        - estressar (void) (estresse++)
+        - estressarMuito (void) (estresse += 10)
+=> Documento (classe abstrata)
+    -> Atributos:
+        - criador (String)
+        - codigoCurso (CodigoCurso)
+        - paginas (int)
+    -> Métodos:
+        - Construtor
+        - getters
+        - equals (o.bject) (boolean)
+        - hashCode (int)        
+=> DocumentosAcadêmicos (extends Documento)
+    -> Atributos:
+        - autenticacao (long)
+    -> Métodos:
+        - construtor, equals, hashCode e getters.
+=> DocumentosAdministrativos (extends Documento)
+    -> Métodos: construtor, equals, hashCode.
+=> Ata (extends Documento)
+    -> Atributos:
+        - numero (int)
+        - texto (String)
+        - presentes (String[])
+    -> Métodos:
+        - Mesmos de Documento.
+=> Ofício (extends Deliberacao)
+    -> Atributos:
+        - destinatario (String)
+    -> Métodos:
+        - Mesmos de Documento.
+=> Norma (extends DocumentoAdministrativo)
+    -> Atributos:
+        - numero (int)
+        - valido (boolean)
+        - texto (String)
+    -> Métodos:
+        - Mesmos de Documento.        
+=> Certificado (extends Registro)
+    -> Atributos:
+        - descricao (String)
+    -> Métodos:
+        - Mesmos de Documento.
+=> Circular (extends Deliberacao)
+    -> Atributos:
+        - destinatarios (String[])
+    -> Métodos:
+        - Mesmos de Documento.
+=> Atestado (extends Registro)
+    -> Atributos:
+        - descricao (String)
+        - categoria (String)
+    -> Métodos:
+        - Mesmos de Documento.
+=> Deliberação (extends DocumentoAdministrativo)
+    -> Atributos:
+        - texto (String)
+    -> Métodos:
+        - Mesmos de Documento.
+=> Diploma (extends Certificado)
+    -> Atributos:
+        - habilitacao (string)
+    -> Métodos:
+        - Mesmos de Documento.
+=> Edital (extends Norma)
+    -> Atributos:
+        - responsaveis (string)
+    -> Métodos:
+        - Mesmos de Documento.
+=> Histórico (extends Registro)
+    -> Atributos:
+        - coeficiente (double)
+        - componentes (String[])
+    -> Métodos:
+        - Mesmos de Documento.
+=> Plano (extends DocumentoAcademico)
+    -> Atributos:
+        - responsavel (String)
+        - planejamento (String[])
+    -> Métodos:
+        - Mesmos de Documento.
+=> Portaria (extends Norma)
+    -> Atributos:
+        - anoInicio (int)
+    -> Métodos:
+        - Mesmos de Documento.
+=> Registro (extends DocumentoAcademico)
+    -> Atributos:
+        - estudante (String)
+        - matricula (long)
+    -> Métodos:
+        - Mesmos de Documento.
+</classes-implentadas-para-o-trabalho>
+
+Eu vou colocar aqui o enunciado completo do trabalho para referência:
+
+<enunciado-trabalho>
+Certa vez no Alegrete, o sistema de processos acadêmicos da UNIPAMPA sofreu com uma pane global que inviabilizou seu uso por várias semanas. Como as atividades da universidade não podem parar, um servidor público recebeu a tarefa de processar todos os documentos dos cursos de graduação e pós-graduação do campus, recebendo, classificando e dando o encaminhamento para todos os processos. Coincidentemente, esse servidor era obcecado pela formalidade de documentos, pelo cumprimento das regras e pela beleza dos procedimentos administrativos: ele era um burocrata. Essa pessoa teria que receber documentos e encaminhá-los em processos de forma otimizada e, ao mesmo tempo, respeitar as regras administrativas da universidade. Esse burocrata precisa atender simultaneamente dez cursos da universidade, recebendo os documentos e despachando esses documentos em processos. O burocrata pode pegar um documento de um monte de um curso (que não está em qualquer ordem particular) e colocar em um processo que esteja aberto em sua mesa (que pode manter cinco processos abertos simultaneamente). Os documentos em um processo também não têm qualquer ordem em particular. 
+
+Esse burocrata pode também despachar um processo para a secretaria acadêmica. Uma nova pasta (processo vazio) será aberta por outro funcionário na mesa do burocrata assim que possível, mas não imediatamente após um despacho. Os montes com documentos de um curso podem acabar ficando vazios em algum momento, mas podem também receber novos documentos a qualquer instante. As regras de organização e despacho de processos precisam ser cumpridas e visam não misturar certos tipos de documentos, viabilizar análises jurídicas e encaminhar os processos para departamentos corretos. Considere as seguintes regras: 
+
+(1) Um processo não pode conter Documentos de cursos de graduação e cursos de pós- graduação ao mesmo tempo quando for despachado. 
+
+(2) Um processo não pode misturar Documentos Administrativos e Documentos Acadêmicos, mas atas podem estar em qualquer processo. Assim, uma Norma não pode ser despachada junto de um Histórico no mesmo processo, por exemplo. 
+
+(3) Um processo não pode ser despachado apenas com Atas. 
+
+(4) Uma Portaria ou um Edital com 100 ou mais páginas é um “documento substancial” e deve ser despachado em um processo sem qualquer outro documento junto. Contudo, Portarias e Editais que não sejam mais válidos podem ir junto de outros documentos mesmo que sejam substanciais.
+
+(5) Diferentes Circulares e Ofícios só podem ser despachados no mesmo processo se tiverem um destinatário em comum. Por exemplo, um Ofício para “Ana Moura”, uma Circular para “Dulce Pontes” e “Ana Moura”, e uma Circular para “Ana Moura”, “António Variações” e “Amália Rodrigues” podem ser despachados juntos no mesmo processo, porque Ana Moura é o destinatário comum entre todos. 
+
+(6) Diplomas só podem ser despachados junto de outros Diplomas, Certificados ou Atas. 
+
+(7) Atestados de diferentes categorias não podem estar em um mesmo processo. 
+
+Descumprir essas regras causa o aumento do estresse do burocrata. 
+
+A mesa do burocrata só pode ter cinco processos abertos para colocação de documentos. Ainda, uma informação de extrema importância é que cada processo suporta, no máximo, 250 páginas. Colocar páginas acima do limite causa rompimento da pasta do processo durante o transporte (depois que ela é despachada para a secretaria acadêmica) e perda de todos os documentos envolvidos, causando um aumento substancial de estresse do burocrata que recebe uma advertência administrativa. Sempre que o burocrata despacha um processo para a secretaria acadêmica, um novo processo vazio é criado no lugar daquele que foi enviado. 
+
+Além desse documento, estão disponíveis no ambiente Moodle: 
+1. O código fonte para o simulador da Universidade.
+2. Arquivos HTML contendo as especificações detalhadas das classes em JavaDoc.
+
+Uso de Inteligência Artificial nessa atividade: autorizado com restrições.
+
+Você pode usar recursos de Inteligência Artificial (IA) para ajudar na construção do trabalho, mas deve evitar usar códigos prontos fornecidos diretamente pela IA para partes críticas como métodos equals, hashCode, hierarquia das classes e lógica do burocrata. 
+
+Qualquer código gerado por IA que seja usado sem modificações ou com “modificações não significativas” deve ser indicado por meio de comentários. Por exemplo: 
+
+/* começo de código gerado por IA */ 
+int significadoDaVidaDoUniversoETudoMais; 
+significadoDaVidaDoUniversoETudoMais = 42; 
+/* fim de código gerado por IA */ 
+
+Exemplos de “modificações não significativas”: trocar nomes de variáveis e métodos, alterar formato ou estilo, modificar posições de linhas sem impacto na execução, substituir tipos de dados por seus equivalentes diretos, adicionar ou remover comentários ou código irrelevante, e outras coisas similares.
+
+=========================
+==== PRIMEIRA TAREFA ====
+=========================
+Criar a classe Documento e sua hierarquia de classes que representa adequadamente as características dos diferentes tipos de documentos. Essa hierarquia está representada no diagrama abaixo similar a UML. OBS.: quadrados vermelhos vazados indicam visibilidade privada e círculos verdes indicam visibilidade pública.
+
+Os construtores das classes devem ser completos. A ordem dos parâmetros é a mesma ordem em que aparecem no diagrama UML, sendo que atributos de superclasses devem aparecer antes dos atributos da própria classe na sequência de parâmetros. 
+
+Os métodos de acesso (getters) devem estar disponíveis para todos os atributos e métodos de modificação (setters) são opcionais, já que um documento não muda depois de criado. Você deve incluir comentários para documentação JavaDoc para todas as classes e todos os métodos que criar. Essa primeira tarefa é avaliada pelo professor conforme a rubrica do final desse documento.
+
+Nessa atividade tivemos que implementar as classes relacionadas à hierarquia de Documentos, conforme descrito acima. Já está feito. Vou anexar a imagem diagrama UML da hierarquia de documentos que implementamos.
+
+=========================
+==== SEGUNDA TAREFA =====
+=========================
+Implementar o algoritmo para o burocrata despachar documentos com a maior eficiência possível, evitando aumentar seu estresse por descumprir regras administrativas ou por perder documentos de processos. 
+
+Novamente, você deve incluir comentários para documentação JavaDoc em todos os métodos do burocrata e nas classes auxiliares que eventualmente crie para ajudar a resolver o problema. 
+
+Duas coisas são críticas para a avaliação de eficiência: a quantidade total de processos transportados e evitar desperdício de espaço nos processos. Assim, despachar 4 documentos de 55 páginas em apenas um processo é mais eficiente do que despachar os mesmos 4 documentos em 4 processos diferentes. 
+
+Aumentar o estresse é pior do que ter uma eficiência baixa, pois prezamos pela qualidade de vida das pessoas no serviço público. 
+
+A documentação do programa (disponível em JavaDoc) também auxilia na identificação adequada dos elementos relevantes que devem ser considerados no comportamento do burocrata. 
+
+Essa segunda tarefa é usada de duas formas: a primeira é o teste do código do Burocrata pelo professor em várias condições de configuração da Universidade, sendo que erros e estresse não devem acontecer nesses testes; a segunda é a execução do código desenvolvido por estudantes em uma competição para conferir quem despacha documentos de forma mais eficiente. 
+
+Os testes do professor que avaliam erros de lógica fazem parte da avaliação do trabalho conforme a rubrica do final desse documento. 
+
+O resultado da competição NÃO faz parte da nota do trabalho, mas garantirá prêmios ou vantagens na componente curricular. A configuração exata do simulador que será usada na competição será revelada apenas no dia da competição, mas a fórmula exata para a calcular a eficiência será revelada nas próximas semanas. 
+
+OBSERVAÇÃO 1: esse trabalho pode ser feito individualmente ou em dupla. 
+OBSERVAÇÃO 2: o enunciado desse trabalho pode sofrer pequenas alterações ao longo dos próximos dias para promover pequenos ajustes que tornem a atividade mais adequada aos objetivos da componente curricular ou mais interessante para estudantes. 
+OBSERVAÇÃO 3: dúvidas devem ser esclarecidas diretamente com o professor. Não assuma que suas hipóteses sobre o problema e a solução são verdadeiras, pois isso pode afetar o resultado dos testes do professor. 
+OBSERVAÇÃO 4: pode ser necessário apresentar o trabalho ao professor em um horário extraclasse combinado previamente. Se você for escolhida ou escolhido para apresentar e acabar não apresentando, você não terá nota no trabalho 1.
+
+E temos a rúbrica de avaliação do trabalho:
+Critérios (PRIMEIRA ENTREGA - JÁ FEITA):
+1. Hierarquia de documentos (20 pontos)
+2. Implementação de métodos auxiliares (20 pontos)
+3. JavaDoc (5 pontos)
+4. Comentários, convenções e clareza (5 pontos)
+
+Critérios (SEGUNDA ENTREGA - A SER FEITA):
+1. Funcionamento Geral - A simulação não tem erros e o burocrata executa ações. (20 pontos)
+2. Testes Unitários realizados pelo professor - sem erros (20 pontos)
+3. JavaDoc (5 pontos)
+4. Comentários, convenções e clareza (5 pontos)
+</enunciado-trabalho>
+
+
+Abaixo, irei adicionar o código que o professor forneceu e a hierarquia de documentos que implementamos:
+
+<inicio-codigo-fornecido-pelo-professor>
+package professor.entidades;
+
+/**
+ * Enumeração dos códigos dos cursos.
+ * <br><br>
+ * Uma enumeração é um tipo especial de classe que representa um grupo de
+ * constantes que podem ser usadas em várias instruções de forma mais elegante 
+ * que constantes padrão (por exemplo, enumerações podem ser usadas em 
+ * cláusulas <strong>case</strong> de estruturas switch-case no lugar de
+ * números inteiros, caracteres e Strings).
+ * <br><br>
+ * Como elas são classes especiais, uma enumeração pode incluir atributos e
+ * métodos quando são criadas (o que não é o caso da enumeração CodigoCurso).
+ * <br><br>
+ * <strong>Não mexa aqui!!!</strong>
+ * 
+ * @author Jean Cheiran
+ */
+public enum   CodigoCurso {
+    GRADUACAO_CIENCIA_DA_COMPUTACAO,
+    GRADUACAO_ENGENHARIA_AGRICOLA,
+    GRADUACAO_ENGENHARIA_CIVIL,
+    GRADUACAO_ENGENHARIA_ELETRICA,
+    GRADUACAO_ENGENHARIA_MECANICA,
+    GRADUACAO_ENGENHARIA_SOFTWARE,
+    GRADUACAO_ENGENHARIA_TELECOMUNICACOES,
+    POS_GRADUACAO_ENGENHARIA,
+    POS_GRADUACAO_ENGENHARIA_ELETRICA,
+    POS_GRADUACAO_ENGENHARIA_SOFTWARE
+}
+
+package professor.entidades;
+
+import estudantes.entidades.*;
+import java.util.Arrays;
+import java.util.LinkedList;
+import java.util.Random;
+
+/**
+ * Classe que representa um curso com seu monte de documentos.
+ * <br>
+ * <br>
+ * <strong>Não mexa aqui!!!</strong>
+ * 
+ * @author Jean Cheiran
+ */
+public class Curso {
+
+    private final String[] PRENOMES = { "Alessandro", "Alexandre", "Alice", "Aline", "Amanda", "Ana", "Arlindo",
+            "Celso", "Cesar", "Claudio", "Diego", "Diogo", "Dionatan", "Elder", "Eliezer", "Fabio", "Fabio", "Fladimir",
+            "Gilleanes", "Ildevana", "Jean", "Joao", "Maicon", "Marcelo", "Marcelo", "Paulo", "Raquel", "Rodrigo",
+            "Silvio", "Williamson" };
+    private final String[] SOBRENOMES = { "Oliveira", "Oliveira", "Finger", "Mello", "Melo", "Lara", "Junior",
+            "Fonseca", "Cristaldo", "Schepke", "Kreutz", "Cardoso", "Schmidt", "Rodrigues", "Flores", "Schons", "Basso",
+            "Santos", "Guedes", "Rodrigues", "Cheiran", "Silva", "Silveira", "Luizelli", "Thielo", "Souza", "Basso",
+            "Mansilha", "Quincozes", "Silva" };
+    private final String[] COMPONENTES = { "Algoritmos e Programação para Computação", "Introdução à Computação",
+            "Circuitos Digitais", "Fundamentos de Matemática para Computação", "Lógica Matemática",
+            "Estruturas de Dados I", "Arquitetura e Organização de Computadores I", "Geometria Analítica",
+            "Cálculo para Computação I", "Ética e Legislação em Computação", "Inovação e Criativdade",
+            "Estruturas de Dados II", "Programação Orientada a Objetos", "Arquitetura e Organização de Computadores II",
+            "Álgebra Linear", "Cálculo para Computação II", "Estruturas de Dados III", "Teoria dos Grafos",
+            "Projeto e Análise de Algoritmos", "Sistemas Operacionais", "Probabilidade e Estatística",
+            "Linguagens Formais", "Inteligência Artificial", "Banco de Dados", "Redes de Computadores",
+            "Teoria da Computação", "Computação Gráfica", "Engenharia de Software", "Interação Humano-Computador",
+            "Metodologia Científica", "Trabalho de Conclusão de Curso I", "Trabalho de Conclusão de Curso II" };
+
+    private static int documentosCriados = 0;
+
+    private Random gerador;
+
+    private CodigoCurso codigo;
+    private LinkedList<Documento> monte;
+
+    protected Curso(CodigoCurso codigo) {
+        this.codigo = codigo;
+        this.gerador = new Random(codigo.hashCode() + Universidade.SEMENTE);
+        this.monte = new LinkedList<>();
+    }
+
+    protected void criarDocumentos(int quantidade) {
+        for (int i = 0; i < quantidade; i++) {
+            Documento doc = null;
+
+            int tipoDeDocumento = gerador.nextInt(0, 11);
+
+            switch (tipoDeDocumento) {
+                case 0:
+                    doc = new Norma(gerarNome(), this.codigo, gerador.nextInt(1, 150), gerador.nextInt(1, 1000),
+                            gerador.nextBoolean(), "Lorem ipsum");
+                    break;
+                case 1:
+                    doc = new Portaria(gerarNome(), this.codigo, gerador.nextInt(1, 250), gerador.nextInt(1, 1000),
+                            gerador.nextBoolean(), "Lorem ipsum", gerador.nextInt(2000, 2025));
+                    break;
+                case 2: {
+                    int quantidadeDePessoas = gerador.nextInt(1, 5);
+                    String responsaveis[] = new String[quantidadeDePessoas];
+                    for (int j = 0; j < quantidadeDePessoas; j++) {
+                        responsaveis[j] = gerarNome();
+                    }
+                    doc = new Edital(gerarNome(), this.codigo, gerador.nextInt(1, 250), gerador.nextInt(1, 1000),
+                            gerador.nextBoolean(), "Lorem ipsum", responsaveis);
+                }
+                    break;
+                case 3: {
+                    int quantidadeDePessoas = gerador.nextInt(1, 5);
+                    String destinatarios[] = new String[quantidadeDePessoas];
+                    for (int j = 0; j < quantidadeDePessoas; j++) {
+                        destinatarios[j] = gerarNome();
+                    }
+                    doc = new Circular(gerarNome(), this.codigo, gerador.nextInt(1, 5), "Lorem ipsum", destinatarios);
+                }
+                    break;
+                case 4:
+                    doc = new Oficio(gerarNome(), this.codigo, gerador.nextInt(1, 5), "Lorem ipsum", gerarNome());
+                    break;
+                case 5: {
+                    int quantidadeDePessoas = gerador.nextInt(1, 50);
+                    String presentes[] = new String[quantidadeDePessoas];
+                    for (int j = 0; j < quantidadeDePessoas; j++) {
+                        presentes[j] = gerarNome();
+                    }
+                    doc = new Ata(gerarNome(), this.codigo, gerador.nextInt(1, 150), gerador.nextInt(1, 100),
+                            "Lorem ipsum", presentes);
+                }
+                    break;
+                case 6:
+                    doc = new Certificado(gerarNome(), this.codigo, gerador.nextInt(1, 2),
+                            gerador.nextLong(Long.MAX_VALUE), gerarNome(), gerador.nextLong(Long.MAX_VALUE),
+                            "Lorem Ipsum");
+                    break;
+                case 7:
+                    doc = new Diploma(gerarNome(), this.codigo, gerador.nextInt(1, 2), gerador.nextLong(Long.MAX_VALUE),
+                            gerarNome(), gerador.nextLong(Long.MAX_VALUE), "Lorem Ipsum", "Bacharelado " + this.codigo);
+                    break;
+                case 8: {
+                    int quantidadeDeComponentes = gerador.nextInt(1, 10);
+                    String componentes[] = new String[quantidadeDeComponentes];
+                    for (int j = 0; j < quantidadeDeComponentes; j++) {
+                        componentes[j] = escolherComponente();
+                    }
+                    doc = new Historico(gerarNome(), this.codigo, gerador.nextInt(1, 2),
+                            gerador.nextLong(Long.MAX_VALUE), gerarNome(), gerador.nextLong(Long.MAX_VALUE),
+                            gerador.nextDouble(100), componentes);
+                }
+                    break;
+                case 9:
+                    doc = new Atestado(gerarNome(), this.codigo, gerador.nextInt(1, 2),
+                            gerador.nextLong(Long.MAX_VALUE), gerarNome(), gerador.nextLong(Long.MAX_VALUE),
+                            "Lorem Ipsum", "Categoria " + gerador.nextInt(1, 5));
+                    break;
+                case 10: {
+                    int quantidadeDeAtividades = gerador.nextInt(1, 30);
+                    String atividades[] = new String[quantidadeDeAtividades];
+                    for (int j = 0; j < quantidadeDeAtividades; j++) {
+                        atividades[j] = "Atividade " + (j + 1);
+                    }
+                    doc = new Plano(gerarNome(), this.codigo, gerador.nextInt(1, 2), gerador.nextLong(Long.MAX_VALUE),
+                            gerarNome(), atividades);
+                }
+                    break;
+                default:
+                    throw new RuntimeException("Tipo de documento inválido");
+            }
+
+            documentosCriados++;
+            monte.push(doc);
+        }
+    }
+
+    protected int contarDocumentosNoMonte() {
+        return monte.size();
+    }
+
+    protected boolean removerDocumento(Documento documento) {
+        return monte.remove(documento);
+    }
+
+    protected void devolverDocumento(Documento documento) {
+        monte.push(documento);
+    }
+
+    protected Documento[] pegarCopiaDoMonte() {
+        return Arrays.copyOf(monte.toArray(), monte.size(), Documento[].class);
+    }
+
+    protected static int getDocumentosCriados() {
+        return documentosCriados;
+    }
+
+    private String gerarNome() {
+        return PRENOMES[gerador.nextInt(PRENOMES.length)] + " " + SOBRENOMES[gerador.nextInt(SOBRENOMES.length)];
+    }
+
+    private String escolherComponente() {
+        return COMPONENTES[gerador.nextInt(COMPONENTES.length)];
+    }
+}
+package professor.entidades;
+
+/**
+ * Classe que representa a mesa do burocrata com os processos para organizar.
+ * <br><br>
+ * <strong>Não mexa aqui!!!</strong>
+ * 
+ * @author Jean Cheiran
+ */
+public class Mesa {
+    
+    private Processo[] processos;
+    
+    protected Mesa(){
+        processos = new Processo[5];
+        
+        for(int i = 0; i < 5; i++){
+            processos[i] = new Processo();
+        }
+    }
+    
+    /**
+     * Retorna o processo cujo número é passado como parâmetro.
+     * <br><br>
+     * Há cinco processos na mesa e seus índices vão de 0 a 4. Destaca-se que
+     * é importante verificar se esse método retornou um objeto do tipo
+     * Processo e não <strong>null</strong> antes de tentar manipular os
+     * documentos do processo.
+     * 
+     * @param numero do processo desejado
+     * @return processo especificado, ou null se não houver processo aberto
+     * naquela posição
+     */
+    public Processo getProcesso(int numero){
+        return processos[numero];
+    }
+    
+    /**
+     * Retorna um vetor contendo os processos na mesa.
+     * <br><br>
+     * O uso desse vetor deve ser cuidadoso, pois os elementos são
+     * referências diretas para os processos que estão também na mesa, ou seja, 
+     * modificar o estado interno de um processo causa modificação no processo 
+     * na mesa. Ainda, alterar o vetor causa efeito na mesa, ou seja, trocar um
+     * elemento do vetor por outro ou apagar um elemento modifica também o 
+     * vetor da mesa.
+     * @return vetor de processos na mesma ordem que estão na mesa
+     */
+    public Processo[] getProcessos(){
+        return processos;
+    }
+    
+    protected int verificarOrigem(Processo processo){
+        for(int i = 0; i < 5; i++){
+            if(processos[i] == processo){
+                return i;
+            }
+        }
+        return -1;
+    }
+    
+    protected void reporProcessosVazios(){
+        for(int i = 0; i < 5; i++){
+            if(processos[i] == null){
+                processos[i] = new Processo();
+            }
+        }
+    }
+    
+    protected void removerProcessoDaMesa(int posicao){
+        processos[posicao] = null;
+    }
+}
+package professor.entidades;
+
+import estudantes.entidades.Documento;
+import java.util.Arrays;
+import java.util.LinkedList;
+
+/**
+ * Classe que representa a pasta de um processo para colocar documentos dentro.
+ * <br><br>
+ * <strong>Não mexa aqui!!!</strong>
+ * 
+ * @author Jean Cheiran
+ */
+public class Processo {
+    
+    private LinkedList<Documento> documentos;
+    
+    protected Processo(){
+        documentos = new LinkedList<>();
+    }
+    
+    /**
+     * Adiciona um documento ao processo.
+     * <br><br>
+     * O documento é incluído no início da lista do processo, mas isso não deve
+     * fazer muita diferença para o burocrata se organizar.
+     * 
+     * @param documento incluído
+     */
+    public void adicionarDocumento(Documento documento){
+        documentos.push(documento);
+    }
+    
+    /**
+     * Remove um documento do processo.
+     * <br><br>
+     * Esse método encontra e remove a primeira ocorrência do documento passado
+     * como parâmetro no processo. A identificação do documento usa
+     * o método <strong>equals</strong> para fazer a comparação, logo o
+     * documento removido é o primeiro documento estruturalmente igual àquele
+     * passado como parâmetro.
+     * <br><br>
+     * Em princípio, não devem existir documentos estruturalmente iguais no 
+     * processo, mas isso não é garantido no simulador.
+     * 
+     * @param documento a ser removido
+     * @return true se o documento existia no processo, ou false caso contrário
+     */
+    public boolean removerDocumento(Documento documento){
+        if(documento != null){
+            return documentos.remove(documento);
+        }
+        return false;
+    }
+    
+    /**
+     * Retorna um vetor contendo os documentos do processo.
+     * <br><br>
+     * O uso desse vetor deve ser cuidadoso, pois os elementos são
+     * referências para os documentos que estão também no processo, ou seja, 
+     * modificar o estado interno de um documento do vetor causa modificação no
+     * mesmo documento do processo. Por outro lado, alterar o vetor não 
+     * causa efeito no processo do curso, ou seja, remover um elemento do vetor 
+     * não modifica em nada os documentos no processo.
+     * <br><br>
+     * Se você quiser remover um documento do processo de verdade, precisa
+     * usar o método <strong>removerDocumento</strong>.
+     * <br><br>
+     * Se você quiser incluir ou devolver um documento no processo, precisa 
+     * usar o método <strong>adicionarDocumento</strong>.
+     * 
+     * @return vetor de documentos cujos primeiros elementos são os documentos
+     * colocados por último
+     */
+    public Documento[] pegarCopiaDoProcesso(){
+        return Arrays.copyOf(documentos.toArray(), documentos.size(), Documento[].class);
+    }
+    
+    protected int contarDocumentos(){
+        return documentos.size();
+    }
+    
+    protected int contarPaginas(){
+        int paginas = 0;
+        for(Documento documento : documentos){
+            paginas += documento.getPaginas();
+        }
+        return paginas;
+    }
+}
+package professor.entidades;
+
+import estudantes.entidades.*;
+import java.util.HashMap;
+import java.util.LinkedList;
+
+/**
+ * Classe que representa a secretaria que recebe e lida com os processos.
+ * <br><br>
+ * <strong>Não mexa aqui!!!</strong>
+ * 
+ * @author Jean Cheiran
+ */
+public class Secretaria {
+    private int documentosDespachados = 0;
+    private int documentosPerdidos = 0;
+    private LinkedList<Processo> processosDespachadosCorretamente;
+    private LinkedList<Processo> processosDespachadosComProblemas;
+    
+    protected Secretaria(){
+        processosDespachadosCorretamente = new LinkedList<>();
+        processosDespachadosComProblemas = new LinkedList<>();
+    }
+    
+    protected void despachar(Processo processo, Burocrata burocrata){
+        //perder documentos se exceder capacidade do processo
+        if(processo.contarPaginas() > 250){
+            documentosPerdidos += processo.contarDocumentos();
+            burocrata.estressarMuito();
+            return;
+        }
+        
+        Documento[] copiaDoProcesso = processo.pegarCopiaDoProcesso();
+        boolean processoComProblemas = false;
+        
+        //graduação X pós-graduação
+        boolean graduacao = false, posgraduacao = false;
+        for(Documento doc : copiaDoProcesso){
+            if(doc.getCodigoCurso().equals(CodigoCurso.POS_GRADUACAO_ENGENHARIA) || doc.getCodigoCurso().equals(CodigoCurso.POS_GRADUACAO_ENGENHARIA_ELETRICA) || doc.getCodigoCurso().equals(CodigoCurso.POS_GRADUACAO_ENGENHARIA_SOFTWARE)){
+                posgraduacao = true;
+            }else{
+                graduacao = true;
+            }
+        }
+        if(graduacao && posgraduacao){
+            burocrata.estressar();
+            processoComProblemas = true;
+        }
+        
+        //administrativos X acadêmicos
+        boolean administrativos = false, academicos = false;
+        for(Documento doc : copiaDoProcesso){
+            if(doc instanceof DocumentoAdministrativo){
+                administrativos = true;
+            }
+            if(doc instanceof DocumentoAcademico){
+                academicos = true;
+            }
+        }
+        if(administrativos && academicos){
+            burocrata.estressar();
+            processoComProblemas = true;
+        }
+        
+        //processo só com atas
+        boolean apenasAtas = true;
+        for(Documento doc : copiaDoProcesso){
+            if(doc instanceof DocumentoAdministrativo){
+                apenasAtas = false;
+            }
+            if(doc instanceof DocumentoAcademico){
+                apenasAtas = false;
+            }
+        }
+        if(apenasAtas){
+            burocrata.estressar();
+            processoComProblemas = true;
+        }
+        
+        //portarias e editais substanciais
+        boolean documentoSubstancialValido = false;
+        for(Documento doc : copiaDoProcesso){
+            if(doc instanceof Edital || doc instanceof Portaria){
+                Norma norma = (Norma) doc;
+                if(norma.getPaginas() >= 100 && norma.getValido()){
+                    documentoSubstancialValido = true;
+                }
+            }
+        }
+        if(documentoSubstancialValido && copiaDoProcesso.length > 1){
+            burocrata.estressar();
+            processoComProblemas = true;
+        }
+        
+        //circulares e ofícios para mesmo destinatário
+        HashMap<String, Integer> destinatarios = new HashMap<>();
+        int contagemDeOficiosECirculares = 0;
+        for(Documento doc : copiaDoProcesso){
+            if(doc instanceof Oficio){
+                contagemDeOficiosECirculares++;
+                Oficio oficio = (Oficio) doc;
+                if(destinatarios.containsKey(oficio.getDestinatario())){
+                    destinatarios.put(oficio.getDestinatario(), destinatarios.get(oficio.getDestinatario()) + 1);
+                }else{
+                    destinatarios.put(oficio.getDestinatario(), 1);
+                }
+            }
+            if(doc instanceof Circular){
+                contagemDeOficiosECirculares++;
+                Circular circular = (Circular) doc;
+                //se o mesmo destinatário aparecer mais de uma vez, não vai ser legal :(
+                for(String destinatario : circular.getDestinatarios()){
+                    if(destinatarios.containsKey(destinatario)){
+                        destinatarios.put(destinatario, destinatarios.get(destinatario) + 1);
+                    }else{
+                        destinatarios.put(destinatario, 1);
+                    }
+                }
+            }
+        }
+        if(contagemDeOficiosECirculares > 0){
+            boolean existemCircularesEOficiosSemDestinatarioComum = true;
+            for(int ocorrencias : destinatarios.values()){
+                // >= é mais seguro por causa de possíveis repetições de destinatários no mesmo documento
+                if(ocorrencias >= contagemDeOficiosECirculares){
+                    existemCircularesEOficiosSemDestinatarioComum = false;
+                }
+            }
+            if(existemCircularesEOficiosSemDestinatarioComum){
+                burocrata.estressar();
+                processoComProblemas = true;
+            }
+        }
+        
+        //diplomas só com diplomas, certificados e atas
+        boolean diplomas = false, documentosNaoDiplomasCertificadosAtas = false;
+        for(Documento doc : copiaDoProcesso){
+            if(doc instanceof Diploma){
+                diplomas = true;
+            //não precisa testar Diploma, porque acabou de verificar acima
+            }else if(!(doc instanceof Certificado) && !(doc instanceof Ata)){
+                documentosNaoDiplomasCertificadosAtas = true;
+            }
+        }
+        if(diplomas && documentosNaoDiplomasCertificadosAtas){
+            burocrata.estressar();
+            processoComProblemas = true;
+        }
+        
+        //atestados da mesma categoria
+        boolean atestadosComCategoriasMisturadas = false;
+        String categoriaDoPrimeiroAtestadoEncontrado = null;
+        for(Documento doc : copiaDoProcesso){
+            if(doc instanceof Atestado){
+                Atestado atestado = (Atestado) doc;
+                if(categoriaDoPrimeiroAtestadoEncontrado == null){
+                    categoriaDoPrimeiroAtestadoEncontrado = atestado.getCategoria();
+                }else if(!categoriaDoPrimeiroAtestadoEncontrado.equals(atestado.getCategoria())){
+                    atestadosComCategoriasMisturadas = true;
+                }
+            }
+        }
+        if(atestadosComCategoriasMisturadas){
+            burocrata.estressar();
+            processoComProblemas = true;
+        }
+        
+        documentosDespachados += processo.contarDocumentos();
+        
+        if(processoComProblemas){
+            processosDespachadosCorretamente.push(processo);
+        }else{
+            processosDespachadosComProblemas.push(processo);
+        }
+    }
+    
+    protected int contarProcessosDespachados(){
+        return processosDespachadosCorretamente.size() + processosDespachadosComProblemas.size();
+    }
+    
+    protected int contarDocumentosDespachados(){
+        return documentosDespachados;
+    }
+    
+    protected int contarDocumentosPerdidos(){
+        return documentosPerdidos;
+    }
+}
+package professor.entidades;
+
+import estudantes.entidades.Burocrata;
+import estudantes.entidades.Documento;
+import java.util.HashMap;
+import java.util.Random;
+
+/**
+ * Classe que representa a universidade com todos os seus recursos.
+ * <br>
+ * <br>
+ * <strong>Não mexa aqui!!!</strong>
+ * 
+ * @author Jean Cheiran
+ */
+public class Universidade {
+
+    /**
+     * Constante usada pela classe Random como base para os números aleatórios.
+     */
+    public static final int SEMENTE = 1;
+
+    private Burocrata burocrata;
+    private Secretaria secretaria;
+    private Mesa mesa;
+    private HashMap<CodigoCurso, Curso> cursos;
+    private Random gerador;
+
+    /**
+     * Construtor da Universidade.
+     * 
+     * <strong>NÃO USE ESSE CONSTRUTOR!!!</strong>
+     */
+    public Universidade() {
+        gerador = new Random(SEMENTE);
+
+        secretaria = new Secretaria();
+        mesa = new Mesa();
+        cursos = new HashMap<>();
+
+        for (CodigoCurso codigo : CodigoCurso.values()) {
+            cursos.put(codigo, new Curso(codigo));
+        }
+
+        burocrata = new Burocrata(mesa, this);
+    }
+
+    /**
+     * Executa uma simulação da universidade.
+     * 
+     * <strong>NÃO INVOQUE ESSE MÉTODO!!!</strong>
+     */
+    public void simular() {
+        // repõe espaços vazios de processos despachados
+        mesa.reporProcessosVazios();
+
+        // percorre todos os cursos
+        for (CodigoCurso codigo : CodigoCurso.values()) {
+            // chance de 20% de aparecerem de 1 a 29 novos documentos no monte de cada curso
+            if (gerador.nextInt(0, 5) % 5 == 0) {
+                int quantidade = gerador.nextInt(1, 30);
+                cursos.get(codigo).criarDocumentos(quantidade);
+            }
+        }
+
+        // invoca as ações do burocrata
+        burocrata.trabalhar();
+
+        // verificação de inconsistências na quantidade de documentos
+        int documentosNosMontes = 0;
+        for (CodigoCurso codigo : CodigoCurso.values()) {
+            documentosNosMontes += cursos.get(codigo).contarDocumentosNoMonte();
+        }
+        if (secretaria.contarDocumentosDespachados() + secretaria.contarDocumentosPerdidos()
+                + documentosNosMontes > Curso.getDocumentosCriados()) {
+            throw new RuntimeException("Documentos misteriosos apareceram nos processos! Podem ser duplicatas");
+        }
+    }
+
+    /**
+     * Despacha o processo para a secretaria da universidade.
+     * <br>
+     * <br>
+     * Além de despachar o processo para verificação da secretaria acadêmica,
+     * esse método vai remover o processo na mesa do burocrata substituindo
+     * o objeto por <strong>null</strong>. Dessa forma, é importante que o
+     * burocrata verifique se o processo em sua mesa é diferente de null antes
+     * de invocar métodos a partir dele para evitar uma NullPointerException.
+     * <br>
+     * <br>
+     * Um processo despachado não é substituído por um novo processo vazio
+     * imediatamente. É necessário esperar que isso ocorra em um próximo ciclo
+     * da simulação, então você deve sempre verificar se um processo existe
+     * antes de tentar manipular ele.
+     * <br>
+     * <br>
+     * Um processo não despachado permanece na mesa do burocrata
+     * indefinidamente.
+     * 
+     * @param processo a ser despachado
+     */
+    public void despachar(Processo processo) {
+        if (processo != null) {
+            mesa.removerProcessoDaMesa(mesa.verificarOrigem(processo));
+            secretaria.despachar(processo, burocrata);
+        }
+    }
+
+    /**
+     * Remove um documento do monte de um curso especificado.
+     * <br>
+     * <br>
+     * Esse método encontra e remove a primeira ocorrência do documento passado
+     * como parâmetro do monte de um curso. A identificação do documento usa
+     * o método <strong>equals</strong> para fazer a comparação, logo o
+     * documento removido é o primeiro documento estruturalmente igual àquele
+     * passado como parâmetro.
+     * <br>
+     * <br>
+     * Em princípio, não devem existir documentos estruturalmente iguais no
+     * monte, mas isso não é garantido no simulador.
+     * 
+     * @param documento a ser removido
+     * @param codigo    do monte usado
+     * @return true se o documento existia no monte, ou false caso contrário
+     */
+    public boolean removerDocumentoDoMonteDoCurso(Documento documento, CodigoCurso codigo) {
+        if (documento != null) {
+            return cursos.get(codigo).removerDocumento(documento);
+        }
+        return false;
+    }
+
+    /**
+     * Devolve um documento ao monte de um curso especificado.
+     * <br>
+     * <br>
+     * Esse método tenta devolver um documento ao monte de um curso, mas não
+     * verifica se ele já existe lá dentro. Dessa forma, você pode acabar
+     * colocando o mesmo documento várias vezes no monte se invocar esse método
+     * várias vezes, causando um problema difícil de detectar na simulação.
+     * <br>
+     * <br>
+     * Se você tentar devolver um documento de um curso ao monte de outro curso,
+     * ele é recusado e não é colocado lá e o método retorna false.
+     * 
+     * @param documento a ser devolvido
+     * @param codigo    do monte para devolução
+     * @return true se o curso do documento é o mesmo curso do monte e se ele
+     *         foi devolvido, ou false caso contrário
+     */
+    public boolean devolverDocumentoParaMonteDoCurso(Documento documento, CodigoCurso codigo) {
+        if (documento == null || !documento.getCodigoCurso().equals(codigo)) {
+            return false;
+        }
+        cursos.get(codigo).devolverDocumento(documento);
+        return true;
+    }
+
+    /**
+     * Retorna um vetor contendo os documentos do monte do curso especificado.
+     * <br>
+     * <br>
+     * O uso desse vetor deve ser cuidadoso, pois os elementos são
+     * referências para os documentos que estão também no monte, ou seja,
+     * modificar o estado interno de um documento do vetor causa modificação no
+     * mesmo documento do monte do curso. Por outro lado, alterar o vetor não
+     * causa efeito no monte do curso, ou seja, remover um elemento do vetor não
+     * modifica em nada os documentos no monte do curso.
+     * <br>
+     * <br>
+     * Se você quiser remover um documento do monte do curso de verdade, precisa
+     * usar o método <strong>removerDocumentoDoMonteDoCurso</strong>
+     * disponível na classe Universidade.
+     * <br>
+     * <br>
+     * Se você quiser devolver um documento para o monte do curso, precisa
+     * usar o método <strong>devolverDocumentoParaMonteDoCurso</strong>
+     * disponível na classe Universidade.
+     * 
+     * @param codigo da enumeração CodigoCurso
+     * @return vetor de documentos sem qualquer ordem específica
+     * @see professor.entidades.Universidade#removerDocumentoDoMonteDoCurso(estudantes.entidades.Documento,
+     *      professor.entidades.CodigoCurso)
+     * @see professor.entidades.Universidade#devolverDocumentoParaMonteDoCurso(estudantes.entidades.Documento,
+     *      professor.entidades.CodigoCurso)
+     */
+    public Documento[] pegarCopiaDoMonteDoCurso(CodigoCurso codigo) {
+        return cursos.get(codigo).pegarCopiaDoMonte();
+    }
+
+    /**
+     * Retorna a quantidade de documentos no monte do curso especificado.
+     * <br>
+     * <br>
+     * 
+     * @param codigo da enumeração CodigoCurso
+     * @return quantidade de documentos no monte do curso
+     */
+    public int contarDocumentosNoMonteDoCurso(CodigoCurso codigo) {
+        return cursos.get(codigo).contarDocumentosNoMonte();
+    }
+
+    /**
+     * Retorna a quantidade de processos despachados pelo burocrata.
+     * <br>
+     * <br>
+     * Esse método contabiliza tanto processos despachados com sucesso quanto
+     * processos destruídos no despacho por ultrapassarem a capacidade máxima
+     * de páginas nos documentos incluídos.
+     * 
+     * @return quantidade total de processos despachados
+     */
+    public int contarProcessosDespachados() {
+        return secretaria.contarProcessosDespachados();
+    }
+
+    /**
+     * Retorna a quantidade de documentos despachados pelo burocrata.
+     * <br>
+     * <br>
+     * Esse método não conta documentos perdidos em processos destruídos no
+     * despacho por ultrapassarem a capacidade máxima de páginas nos documentos
+     * incluídos, mas conta documentos em processos que descumpriram uma ou
+     * mais regras da universidade.
+     * 
+     * @return quantidade total de documentos despachados
+     */
+    public int contarDocumentosDespachados() {
+        return secretaria.contarDocumentosDespachados();
+    }
+
+    /**
+     * Retorna a quantidade de documentos perdidos em despachos fracassados.
+     * <br>
+     * <br>
+     * Esse método conta apenas documentos perdidos em processos destruídos no
+     * despacho por ultrapassarem a capacidade máxima de páginas nos documentos
+     * incluídos.
+     * 
+     * @return quantidade total de documentos perdidos após despacho
+     */
+    public int contarDocumentosPerdidos() {
+        return secretaria.contarDocumentosPerdidos();
+    }
+
+    /**
+     * Retorna a quantidade de documentos que apareceram nos montes dos cursos.
+     * <br>
+     * <br>
+     * Essa contagem inclui qualquer documento criado na simulação, não
+     * importando sua localização ou seu destino (destruído, despachado, no
+     * monte de um curso etc.).
+     * 
+     * @return quantidade total de documentos criados na simulação
+     */
+    public int contarDocumentosCriados() {
+        return Curso.getDocumentosCriados();
+    }
+
+    /**
+     * Retorna o estresse acumulado do burocrata.
+     * <br>
+     * <br>
+     * 
+     * @return estresse atual do burocrata
+     */
+    public int verificarEstresseDoBurocrata() {
+        return burocrata.getEstresse();
+    }
+}
+
+package professor.gui;
+
+import java.util.TimerTask;
+import professor.entidades.CodigoCurso;
+import professor.entidades.Universidade;
+
+/**
+ * Classe com o simulador da universidade em modo texto.
+ * <br>
+ * <br>
+ * <strong>Não mexa aqui!!!</strong>
+ * 
+ * @author Jean Cheiran
+ */
+public class SimuladorEmTexto {
+    public final int TEMPO_DE_EXECUCAO = 60; // em segundos
+
+    private static SimuladorEmTexto instancia;
+    private static Universidade universidade;
+
+    private static TimerTask tarefaSimular;
+    private static TimerTask tarefaAtualizar;
+    private static TimerTask tarefaControle;
+
+    private int execucoes = 0;
+
+    private SimuladorEmTexto() {
+        universidade = new Universidade();
+    }
+
+    /**
+     * Retorna a única instância de Universidade disponível (singleton).
+     * 
+     * <strong>NÃO INVOQUE ESSE MÉTODO!!!</strong>
+     */
+    public static SimuladorEmTexto getInstancia() {
+        if (instancia == null) {
+            instancia = new SimuladorEmTexto();
+        }
+        return instancia;
+    }
+
+    private void simular() {
+        universidade.simular();
+    }
+
+    private void atualizarInterface() {
+        // TODO refazer uma versão em ASCII
+        System.out.println("--------");
+        System.out.println("Tempo: " + execucoes + (execucoes == 1 ? " segundo" : " segundos"));
+        System.out.println("--------");
+        System.out.println("Monte da CC: "
+                + universidade.contarDocumentosNoMonteDoCurso(CodigoCurso.GRADUACAO_CIENCIA_DA_COMPUTACAO));
+        System.out.println("Monte da EA: "
+                + universidade.contarDocumentosNoMonteDoCurso(CodigoCurso.GRADUACAO_ENGENHARIA_AGRICOLA));
+        System.out.println(
+                "Monte da EC: " + universidade.contarDocumentosNoMonteDoCurso(CodigoCurso.GRADUACAO_ENGENHARIA_CIVIL));
+        System.out.println("Monte da EE: "
+                + universidade.contarDocumentosNoMonteDoCurso(CodigoCurso.GRADUACAO_ENGENHARIA_ELETRICA));
+        System.out.println("Monte da EM: "
+                + universidade.contarDocumentosNoMonteDoCurso(CodigoCurso.GRADUACAO_ENGENHARIA_MECANICA));
+        System.out.println("Monte da ES: "
+                + universidade.contarDocumentosNoMonteDoCurso(CodigoCurso.GRADUACAO_ENGENHARIA_SOFTWARE));
+        System.out.println("Monte da ET: "
+                + universidade.contarDocumentosNoMonteDoCurso(CodigoCurso.GRADUACAO_ENGENHARIA_TELECOMUNICACOES));
+        System.out.println(
+                "Monte da PPGE: " + universidade.contarDocumentosNoMonteDoCurso(CodigoCurso.POS_GRADUACAO_ENGENHARIA));
+        System.out.println("Monte da PPGEE: "
+                + universidade.contarDocumentosNoMonteDoCurso(CodigoCurso.POS_GRADUACAO_ENGENHARIA_ELETRICA));
+        System.out.println("Monte da PPGES: "
+                + universidade.contarDocumentosNoMonteDoCurso(CodigoCurso.POS_GRADUACAO_ENGENHARIA_SOFTWARE));
+        System.out.println("--------");
+        System.out.println("Estresse do burocrata: " + universidade.verificarEstresseDoBurocrata());
+        System.out.println("Processos despachados: " + universidade.contarProcessosDespachados());
+        System.out.println("Documentos despachados: " + universidade.contarDocumentosDespachados());
+        System.out.println("Documentos perdidos: " + universidade.contarDocumentosPerdidos());
+        System.out.println("Documentos criados: " + universidade.contarDocumentosCriados());
+        System.out.println("--------");
+    }
+
+    private void controlarTempo() {
+        if (execucoes >= TEMPO_DE_EXECUCAO) {
+            pararSimulacao();
+        }
+        execucoes++;
+    }
+
+    private static void pararSimulacao() {
+        tarefaControle.cancel();
+        tarefaSimular.cancel();
+        tarefaAtualizar.cancel();
+    }
+
+    public static void main(String[] args) {
+        tarefaSimular = new TimerTask() {
+            @Override
+            public void run() {
+                SimuladorEmTexto.getInstancia().simular();
+            }
+        };
+
+        tarefaAtualizar = new TimerTask() {
+            @Override
+            public void run() {
+                SimuladorEmTexto.getInstancia().atualizarInterface();
+            }
+        };
+
+        tarefaControle = new TimerTask() {
+            @Override
+            public void run() {
+                SimuladorEmTexto.getInstancia().controlarTempo();
+            }
+        };
+
+        /*
+         * começa a invocação da tarefa a cada 1 segundo, começando com 3 segundos de
+         * atraso
+         */
+        new java.util.Timer().schedule(tarefaControle, 3000, 1000);
+
+        /*
+         * começa a invocação da tarefa a cada 100 milissegundos, começando com 3
+         * segundos de atraso
+         */
+        new java.util.Timer().schedule(tarefaSimular, 3000, 100);
+
+        /*
+         * começa a invocação da tarefa a cada segundos, começando com 4 segundos de
+         * atraso
+         */
+        new java.util.Timer().schedule(tarefaAtualizar, 4000, 1000);
+    }
+
+}
+package estudantes.entidades;
+
+import professor.entidades.*;
+
+/**
+ * Classe que traz a lógica do algoritmo de organização e despacho de processos.
+ * <br>
+ * <br>
+ * Você pode incluir novos atributos e métodos nessa classe para criar
+ * lógicas mais complexas para o gerenciamento da organização e despacho de
+ * processos, mas esses <strong>atributos e métodos devem ser todos
+ * privados</strong> e eles não serão invocados diretamente pelo simulador.
+ * <br>
+ * <br>
+ * Os únicos métodos públicos devem ser: getEstresse, trabalhar, estressar e
+ * estressarMuito.
+ * 
+ * @author Amanda Dias(2510101045) e Rafaela Pacheco(2510101040)
+ */
+public class Burocrata {
+    private int estresse = 0;
+    private Mesa mesa;
+    private Universidade universidade;
+
+    /**
+     * Construtor de Burocrata.
+     * 
+     * @param m mesa com os processos
+     * @param u universidade com os montes dos cursos e a secretaria
+     */
+    public Burocrata(Mesa m, Universidade u) {
+        this.mesa = m;
+        this.universidade = u;
+    }
+
+    public int getEstresse() {
+        return estresse;
+    }
+
+    /**
+     * Executa a lógica de criação e despacho dos processos.
+     * <br>
+     * <br>
+     * Esse método é o único método de controle invocado durante a simulação
+     * da universidade.
+     * <br>
+     * <br>
+     * Aqui podem ser feitas todas as verificações sobre os documentos nos
+     * montes dos cursos e dos processos abertos na mesa do Burocrata. A partir
+     * dessas informações, você pode colocar documentos nos processos abertos
+     * e despachar os processos para a secretaria acadêmica.
+     * <br>
+     * <br>
+     * Cuidado com a complexidade do seu algoritmo, porque se ele demorar muito
+     * serão criados menos documentos na sua execução e sua produtividade geral
+     * vai cair.
+     * <br>
+     * <br>
+     * Esse método será chamado a cada 100 milissegundos pelo simulador da
+     * universidade.
+     * <br>
+     * <br>
+     * <strong>O burocrata não pode manter documentos com ele</strong> depois
+     * que o método trabalhar terminar de executar, ou seja, você deve devolver
+     * para os montes dos cursos todos os documentos que você removeu dos montes
+     * dos cursos.
+     * 
+     * @see professor.entidades.Universidade#despachar(Processo)
+     * @see professor.entidades.Universidade#removerDocumentoDoMonteDoCurso(estudantes.entidades.Documento,
+     *      professor.entidades.CodigoCurso)
+     * @see professor.entidades.Universidade#devolverDocumentoParaMonteDoCurso(estudantes.entidades.Documento,
+     *      professor.entidades.CodigoCurso)
+     */
+    public void trabalhar() {
+    
+
+        universidade.despachar(null);
+
+    }
+
+    public void estressar() {
+
+    }
+
+    public void estressarMuito() {
+
+    }
+}
+</fim-do-codigo-fornecido-pelo-professor>
+
+Agora temos as classes implementadas por nós (PRIMEIRA ENTREGA):
+<inicio-do-codigo-criado-pelo-aluno>
+
+package estudantes.entidades;
+
+import professor.entidades.CodigoCurso;
+
+import java.util.Objects;
+import java.util.Arrays;
+
+public class Ata extends Documento {
+    private int numero;
+    private String texto;
+    private String[] presentes;
+
+    public Ata(String criador, CodigoCurso codigoCurso, int paginas, int numero, String texto, String[] presentes) {
+        super(criador, codigoCurso, paginas);
+        this.numero = numero;
+        this.texto = texto;
+        this.presentes = presentes;
+    }
+
+    public int getNumero() {
+        return numero;
+    }
+
+    public String getTexto() {
+        return texto;
+    }
+
+    public String[] getPresentes() {
+        return presentes;
+    }
+
+    public boolean equals(Object obj) {
+        if (obj == null) {
+            return false;
+        }
+
+        if (this == obj) {
+            return true;
+        }
+
+        if (this.getClass() != obj.getClass()) {
+            return false;
+        }
+
+        Ata ata = (Ata) obj;
+        if (this.numero == ata.numero && this.texto.equals(ata.texto) && this.presentes.equals(ata.presentes)) {
+            return true;
+        } else {
+            return false;
+        }
+    }
+
+    public int hashCode() {
+        return Objects.hash(numero, texto, Arrays.hashCode(presentes));
+    }
+}
+package estudantes.entidades;
+
+import professor.entidades.CodigoCurso;
+
+import java.util.Objects;
+
+public class Atestado extends Registro{
+    private String descricao;
+    private String categoria;
+    
+    public Atestado(String criador, CodigoCurso codigoCurso, int paginas, long autenticacao, String estudante, long matricula, String descricao, String categoria){
+        super(criador, codigoCurso, paginas, autenticacao, estudante, matricula);
+        this.descricao = descricao;
+        this.categoria = categoria;
+    }
+
+    public String getDescricao(){
+        return descricao;
+    }
+
+    public String getCategoria(){
+        return categoria;
+    }
+    
+    public boolean equals(Object obj){ 
+        if(obj == null){
+            return false;
+        }
+
+        if(this == obj){
+            return true;
+        }
+
+        if(this.getClass() != obj.getClass()){
+            return false;
+        }
+
+        Atestado atestado = (Atestado) obj;
+        if(this.descricao.equals(atestado.descricao) && this.categoria.equals(atestado.categoria)){
+            return true;
+        } else{
+            return false;
+        }
+    }
+
+    public int hashCode(){
+        return Objects.hash(descricao, categoria);
+    }
+}
+package estudantes.entidades;
+
+import professor.entidades.*;
+
+/**
+ * Classe que traz a lógica do algoritmo de organização e despacho de processos.
+ * <br>
+ * <br>
+ * Você pode incluir novos atributos e métodos nessa classe para criar
+ * lógicas mais complexas para o gerenciamento da organização e despacho de
+ * processos, mas esses <strong>atributos e métodos devem ser todos
+ * privados</strong> e eles não serão invocados diretamente pelo simulador.
+ * <br>
+ * <br>
+ * Os únicos métodos públicos devem ser: getEstresse, trabalhar, estressar e
+ * estressarMuito.
+ * 
+ * @author Amanda Dias(2510101045) e Rafaela Pacheco(2510101040)
+ */
+public class Burocrata {
+    private int estresse = 0;
+    private Mesa mesa;
+    private Universidade universidade;
+
+    /**
+     * Construtor de Burocrata.
+     * 
+     * @param m mesa com os processos
+     * @param u universidade com os montes dos cursos e a secretaria
+     */
+    public Burocrata(Mesa m, Universidade u) {
+        this.mesa = m;
+        this.universidade = u;
+    }
+
+    public int getEstresse() {
+        return estresse;
+    }
+
+    /**
+     * Executa a lógica de criação e despacho dos processos.
+     * <br>
+     * <br>
+     * Esse método é o único método de controle invocado durante a simulação
+     * da universidade.
+     * <br>
+     * <br>
+     * Aqui podem ser feitas todas as verificações sobre os documentos nos
+     * montes dos cursos e dos processos abertos na mesa do Burocrata. A partir
+     * dessas informações, você pode colocar documentos nos processos abertos
+     * e despachar os processos para a secretaria acadêmica.
+     * <br>
+     * <br>
+     * Cuidado com a complexidade do seu algoritmo, porque se ele demorar muito
+     * serão criados menos documentos na sua execução e sua produtividade geral
+     * vai cair.
+     * <br>
+     * <br>
+     * Esse método será chamado a cada 100 milissegundos pelo simulador da
+     * universidade.
+     * <br>
+     * <br>
+     * <strong>O burocrata não pode manter documentos com ele</strong> depois
+     * que o método trabalhar terminar de executar, ou seja, você deve devolver
+     * para os montes dos cursos todos os documentos que você removeu dos montes
+     * dos cursos.
+     * 
+     * @see professor.entidades.Universidade#despachar(Processo)
+     * @see professor.entidades.Universidade#removerDocumentoDoMonteDoCurso(estudantes.entidades.Documento,
+     *      professor.entidades.CodigoCurso)
+     * @see professor.entidades.Universidade#devolverDocumentoParaMonteDoCurso(estudantes.entidades.Documento,
+     *      professor.entidades.CodigoCurso)
+     */
+    public void trabalhar() {
+
+        universidade.despachar(null);
+
+    }
+
+    public void estressar() {
+
+    }
+
+    public void estressarMuito() {
+
+    }
+}
+package estudantes.entidades;
+
+import professor.entidades.CodigoCurso;
+
+import java.util.Objects;
+
+public class Certificado extends Registro{
+    private String descricao;
+
+    public Certificado(String criador, CodigoCurso codigoCurso, int paginas, long autenticacao, String estudante, long matricula, String descricao){
+        super(criador, codigoCurso, paginas, autenticacao, estudante, matricula);
+        this.descricao = descricao;
+    }
+
+    public String getDescricao(){
+        return descricao;
+    }
+
+    public boolean equals(Object obj){ 
+        if(obj == null){
+            return false;
+        }
+
+        if(this == obj){
+            return true;
+        }
+
+        if(this.getClass() != obj.getClass()){
+            return false;
+        }
+
+        Certificado certificado = (Certificado) obj;
+        if(this.descricao.equals(certificado.descricao)){
+            return true;
+        } else{
+            return false;
+        }
+    }
+
+    public int hashCode(){
+        return Objects.hash(descricao);
+    }
+}
+package estudantes.entidades;
+
+import professor.entidades.CodigoCurso;
+
+import java.util.Arrays;
+
+public class Circular extends Deliberacao{
+    private String[] destinatarios;
+
+    public Circular(String criador, CodigoCurso codigoCurso, int paginas, String texto, String[] destinatarios){
+        super(criador, codigoCurso, paginas, texto);
+        this.destinatarios = destinatarios;
+    }
+
+    public String[] getDestinatarios(){
+        return destinatarios;
+    }
+
+    public boolean equals(Object obj){
+        if(obj == null){
+            return false;
+        }
+
+        if(this == obj){
+            return true;
+        }
+
+        if(this.getClass() != obj.getClass()){
+            return false;
+        }
+
+        Circular circular = (Circular) obj;
+        if(this.destinatarios.equals(circular.destinatarios)){
+            return true;
+        } else{
+            return false;
+        }
+    }
+
+    public int hashCode(){
+        return Arrays.hashCode(destinatarios);
+    }
+}
+package estudantes.entidades;
+
+import professor.entidades.CodigoCurso;
+
+import java.util.Objects;
+
+public class Deliberacao extends DocumentoAdministrativo{
+    private String texto;
+
+    public Deliberacao(String criador, CodigoCurso codigoCurso, int paginas, String texto){
+        super(criador, codigoCurso, paginas);
+        this.texto = texto;
+    }
+
+    public String getTexto(){
+        return texto;
+    }
+
+    public boolean equals(Object obj){
+        if(obj == null){
+            return false;
+        }
+
+        if(this == obj){
+            return true;
+        }
+
+        if(this.getClass() != obj.getClass()){
+            return false;
+        }
+
+        Deliberacao deliberacao = (Deliberacao) obj;
+        if(this.texto.equals(deliberacao.texto)){
+            return true;
+        } else{
+            return false;
+        }
+    }
+
+    public int hashCode(){
+        return Objects.hash(texto);
+    }
+}
+package estudantes.entidades;
+
+import professor.entidades.CodigoCurso;
+
+import java.util.Objects;
+
+public class Diploma extends Certificado{
+    private String habilitacao;
+
+    public Diploma(String criador, CodigoCurso codigoCurso, int paginas, long autenticacao, String estudante, long matricula, String descricao, String habilitacao){
+        super(criador, codigoCurso, paginas, autenticacao, estudante, matricula, descricao);
+        this.habilitacao = habilitacao;
+    }
+
+    public String getHabilitacao(){
+        return habilitacao;
+    }
+
+    public boolean equals(Object obj){ 
+        if(obj == null){
+            return false;
+        }
+
+        if(this == obj){
+            return true;
+        }
+
+        if(this.getClass() != obj.getClass()){
+            return false;
+        }
+
+        Diploma diploma = (Diploma) obj;
+        if(this.habilitacao.equals(diploma.habilitacao)){
+            return true;
+        } else{
+            return false;
+        }
+    }
+
+    public int hashCode(){
+        return Objects.hash(habilitacao);
+    }
+}
+package estudantes.entidades;
+
+import professor.entidades.CodigoCurso;
+
+import java.util.Objects;
+
+/**
+ * Classe abstrata que representa um documento genérico.
+ * <br><br>
+ * 
+ * @author Amanda Dias (2510101045) e Rafaela Pacheco (2510101040)
+ */
+public abstract class Documento {
+    private String criador;
+    private CodigoCurso codigoCurso;
+    private int paginas;
+
+    public Documento(String criador, CodigoCurso codigoCurso, int paginas){
+        this.criador = criador;
+        this.codigoCurso = codigoCurso;
+        this.paginas = paginas;
+    }
+    
+    public String getCriador(){
+        return criador;
+    }
+
+    public CodigoCurso getCodigoCurso(){
+        return codigoCurso;
+    }
+
+    public int getPaginas(){
+        return paginas;
+    }
+    
+    public boolean equals(Object obj){ 
+        if(obj == null){
+            return false;
+        }
+
+        if(this == obj){
+            return true;
+        }
+
+        if(this.getClass() != obj.getClass()){
+            return false;
+        }
+
+        Documento documento = (Documento) obj;
+        if(this.criador.equals(documento.criador) && this.codigoCurso == documento.codigoCurso && this.paginas == documento.paginas){
+            return true;
+        } else{
+            return false;
+        }
+    }
+
+    public int hashCode(){
+        return Objects.hash(criador, codigoCurso, paginas);
+    }
+/* 
+    // Outra forma de fazer o equals:
+    public boolean equals(Object o){
+        if(this == o) return true;
+        if(o == null || this.getClass() != o.getClass()) return false;
+
+        Documento documento = (Documento) o;
+        // Para usar o Objects aqui e no método hashCode precisa importar java.util.Objects;
+        return Objects.equals(criador, documento.criador) && codigoCurso == documento.codigoCurso && paginas == documento.paginas;
+        // Outra forma sem usar o Objects:
+        // return this.criador.equals(documento.criador) && this.codigoCurso == documento.codigoCurso && this.paginas == documento.paginas;
+    } */
+}
+package estudantes.entidades;
+
+import professor.entidades.CodigoCurso;
+
+import java.util.Objects;
+
+public class DocumentoAcademico extends Documento{
+    private long autenticacao;
+
+    public DocumentoAcademico(String criador, CodigoCurso codigoCurso, int paginas, long autenticacao){
+        super(criador, codigoCurso, paginas);
+        this.autenticacao = autenticacao;
+    }
+
+    public long getAutenticacao(){
+        return autenticacao;
+    }
+
+    public boolean equals(Object obj){ 
+        if(obj == null){
+            return false;
+        }
+
+        if(this == obj){
+            return true;
+        }
+
+        if(this.getClass() != obj.getClass()){
+            return false;
+        }
+
+        DocumentoAcademico documentoAcademico = (DocumentoAcademico) obj;
+        if(this.autenticacao == documentoAcademico.autenticacao){
+            return true;
+        } else {
+            return false;
+        }
+    }
+
+    public int hashCode(){
+        return Objects.hash(autenticacao);
+    }
+}
+package estudantes.entidades;
+
+import professor.entidades.CodigoCurso;
+
+/**
+ * Classe abstrata que representa um documento administrativo.
+ * <br>
+ * <br>
+ *
+ *
+ * @author Amanda Dias (2510101045) e Rafaela Pacheco (2510101040)
+ */
+public class DocumentoAdministrativo extends Documento {
+    public DocumentoAdministrativo(String criador, CodigoCurso codigoCurso, int paginas) {
+        super(criador, codigoCurso, paginas);
+    }
+}
+package estudantes.entidades;
+
+import professor.entidades.CodigoCurso;
+
+import java.util.Arrays;
+
+public class Edital extends Norma{
+    private String[] responsaveis;
+
+    public Edital(String criador, CodigoCurso codigoCurso, int paginas, int numero, boolean valido, String texto, String[] responsaveis){
+        super(criador, codigoCurso, paginas, numero, valido, texto);
+        this.responsaveis = responsaveis;
+    }
+
+    public String[] getResponsaveis(){
+        return responsaveis;
+    }
+
+    public boolean equals(Object obj){
+        if(obj == null){
+            return false;
+        }
+
+        if(this == obj){
+            return true;
+        }
+
+        if(this.getClass() != obj.getClass()){
+            return false;
+        }
+
+        Edital edital = (Edital) obj;
+        if(this.responsaveis.equals(edital.responsaveis)){
+            return true;
+        } else{
+            return false;
+        }
+    }
+
+    public int hashCode(){
+        // Utiliza-se Arrays.hashCode() para vetores
+        return Arrays.hashCode(responsaveis);
+    }
+}
+
+package estudantes.entidades;
+
+import professor.entidades.CodigoCurso;
+
+import java.util.Objects;
+import java.util.Arrays;
+
+public class Historico extends Registro{
+    private double coeficiente;
+    private String[] componentes;
+    
+    public Historico(String criador, CodigoCurso codigoCurso, int paginas, long autenticacao, String estudante, long matricula, double coeficiente, String[] componentes){
+        super(criador, codigoCurso, paginas, autenticacao, estudante, matricula);
+        this.coeficiente = coeficiente;
+        this.componentes = componentes;
+    }
+
+    public double getCoeficiente(){
+        return coeficiente;
+    }
+
+    public String[] getComponentes(){
+        return componentes;
+    }
+    
+    public boolean equals(Object obj){ 
+        if(obj == null){
+            return false;
+        }
+
+        if(this == obj){
+            return true;
+        }
+
+        if(this.getClass() != obj.getClass()){
+            return false;
+        }
+
+        Historico historico = (Historico) obj;
+        if(this.coeficiente == historico.coeficiente && this.componentes.equals(historico.componentes)){
+            return true;
+        } else{
+            return false;
+        }
+    }
+
+    public int hashCode(){
+        return Objects.hash(coeficiente, Arrays.hashCode(componentes));
+    }
+}
+package estudantes.entidades;
+
+import professor.entidades.CodigoCurso;
+
+import java.util.Objects;
+
+public class Norma extends DocumentoAdministrativo{
+    private int numero;
+    private boolean valido;
+    private String texto;
+
+    public Norma(String criador, CodigoCurso codigoCurso, int paginas, int numero, boolean valido, String texto){
+        super(criador, codigoCurso, paginas);
+        this.numero = numero;
+        this.valido = valido;
+        this.texto = texto;
+    }
+
+    public int getNumero(){
+        return numero;
+    }
+
+    public boolean getValido(){
+        return valido;
+    }
+
+    public String getTexto(){
+        return texto;
+    }
+
+    public boolean equals(Object obj){ 
+        if(obj == null){
+            return false;
+        }
+
+        if(this == obj){
+            return true;
+        }
+
+        if(this.getClass() != obj.getClass()){
+            return false;
+        }
+
+        Norma norma = (Norma) obj;
+        if(this.numero == norma.numero && this.valido == norma.valido && this.texto.equals(norma.texto)){
+            return true;
+        } else {
+            return false;
+        }
+    }
+
+    public int hashCode(){
+        return Objects.hash(numero, valido, texto);
+    }
+}
+package estudantes.entidades;
+
+import professor.entidades.CodigoCurso;
+
+import java.util.Objects;
+
+public class Oficio extends Deliberacao{
+    private String destinatario;
+
+    public Oficio(String criador, CodigoCurso codigoCurso, int paginas, String texto, String destinatario){
+        super(criador, codigoCurso, paginas, texto);
+        this.destinatario = destinatario;
+    }
+
+    public String getDestinatario(){
+        return destinatario;
+    }
+
+    public boolean equals(Object obj){
+        if(obj == null){
+            return false;
+        }
+
+        if(this == obj){
+            return true;
+        }
+
+        if(this.getClass() != obj.getClass()){
+            return false;
+        }
+
+        Oficio oficio = (Oficio) obj;
+        if(this.destinatario.equals(oficio.destinatario)){
+            return true;
+        } else{
+            return false;
+        }
+    }
+
+    public int hashCode(){
+        return Objects.hash(destinatario);
+    }
+}
+package estudantes.entidades;
+
+import professor.entidades.CodigoCurso;
+
+import java.util.Objects;
+import java.util.Arrays;
+
+public class Plano extends DocumentoAcademico{
+    private String responsavel;
+    private String[] planejamento;
+
+    public Plano(String criador, CodigoCurso codigoCurso, int paginas, long autenticacao, String responsavel, String[] planejamento){
+        super(criador, codigoCurso, paginas, autenticacao);
+        this.responsavel = responsavel;
+        this.planejamento = planejamento;
+    }
+
+    public String getResponsavel(){
+        return responsavel;
+    }
+
+    public String[] getPlanejamento(){
+        return planejamento;
+    }
+
+    
+    public boolean equals(Object obj){ 
+        if(obj == null){
+            return false;
+        }
+
+        if(this == obj){
+            return true;
+        }
+
+        if(this.getClass() != obj.getClass()){
+            return false;
+        }
+
+        Plano plano = (Plano) obj;
+        if(this.responsavel.equals(plano.responsavel) && this.planejamento.equals(plano.planejamento)){
+            return true;
+        } else{
+            return false;
+        }
+    }
+
+    public int hashCode(){
+        return Objects.hash(responsavel, Arrays.hashCode(planejamento));
+    }
+}
+package estudantes.entidades;
+
+import professor.entidades.CodigoCurso;
+
+import java.util.Objects;
+
+public class Portaria extends Norma{
+    private int anoInicio;
+    
+    public Portaria(String criador, CodigoCurso codigoCurso, int paginas, int numero, boolean valido, String texto, int anoInicio){
+        super(criador, codigoCurso, paginas, numero, valido, texto);
+        this.anoInicio = anoInicio;
+    }
+
+    public int getAnoInicio(){
+        return anoInicio;
+    }
+
+    public boolean equals(Object obj){
+        if(obj == null){
+            return false;
+        }
+
+        if(this == obj){
+            return true;
+        }
+
+        if(this.getClass() != obj.getClass()){
+            return false;
+        }
+
+        Portaria portaria = (Portaria) obj;
+        if(this.anoInicio == portaria.anoInicio){
+            return true;
+        } else{
+            return false;
+        }
+    }
+
+    public int hashCode(){
+        return Objects.hash(anoInicio);
+    }
+}
+package estudantes.entidades;
+
+import professor.entidades.CodigoCurso;
+
+import java.util.Objects;
+
+public class Registro extends DocumentoAcademico{
+    private String estudante;
+    private long matricula;
+
+    public Registro(String criador, CodigoCurso codigoCurso, int paginas, long autenticacao, String estudante, long matricula){
+        super(criador, codigoCurso, paginas, autenticacao);
+        this.estudante = estudante;
+        this.matricula = matricula;
+    }
+
+    public String getEstudante(){
+        return estudante;
+    }
+
+    public long getMatricula(){
+        return matricula;
+    }
+    
+    public boolean equals(Object obj){ 
+        if(obj == null){
+            return false;
+        }
+
+        if(this == obj){
+            return true;
+        }
+
+        if(this.getClass() != obj.getClass()){
+            return false;
+        }
+
+        Registro registro = (Registro) obj;
+        if(this.estudante.equals(registro.estudante) && this.matricula == registro.matricula){
+            return true;
+        } else{
+            return false;
+        }
+    }
+
+    public int hashCode(){
+        return Objects.hash(estudante, matricula);
+    }
+}
+</fim-do-codigo-criado-pelo-aluno>
+
+================================
+==== Informações adicionais ====
+================================
+Além disso, um extra que o professor pediu para incluir no trabalho prático é o cálculo de eficiência do burocrata. Usando a fórmula abaixo:
+eficiencia = ((documentos despachados / processos descapachados) x (documentos despachados / documentos criados)) / √ (estresse + 1)
+
+Também colocarei a imagem da fórmula em anexo para facilitar o entendimento.
+
+=> Além disso, a estrutura de pastas do meu projeto está assim:
+
+Os códigos do professor estão em uma pasta separada, chamada professor;
+Dentro de professor tem uma pasta chamado gui e outra chamada entidades;
+Os códigos criados por nós estão em uma pasta chamada estudantes;
+E ambos estão dentro de uma pasta chamada src;
+E tudo isso está dentro de uma pasta chamada trabalho-pratico-1.
+
+Desenho da estrutura de pastas:
+trabalho-pratico-1
+└── src
+    ├── professor
+    │   └── entidades
+    │   └── gui
+    └── estudantes
+
+==================
+==== OBJETIVO ====
+==================
+Dadas todas essas informações, a minha ideia é que você me ajude como se fosse meu professor, me levando a entender por onde começar a resolver o problema, seguindo as regras definidas pelo enunciado do trabalho prático.
+
+**IMPORTANTE:** Eu não quero que você me dê a resposta pronta, eu quero que você me guie no processo de entendimento e resolução do problema.
+
+=================
+==== DÚVIDAS ====
+=================
+A minha primeira dúvida é: Tudo começa pelo método burocrata.trabalhar()?

@@ -3,8 +3,10 @@ package estudantes.entidades;
 import professor.entidades.CodigoCurso;
 import java.util.Objects;
 
-//@author Amanda Dias(2510101045) e Rafaela Pacheco(2510101040)
-
+/**
+ * Classe que representa um Registro Acadêmico.
+ * @author Amanda Dias (2510101045) e Rafaela Pacheco (2510101040)
+ */
 public class Registro extends DocumentoAcademico{
     private String estudante;
     private long matricula;
@@ -15,10 +17,18 @@ public class Registro extends DocumentoAcademico{
         this.matricula = matricula;
     }
 
+    /**
+     * Retorna o nome do estudante.
+     * @return nome do estudante.
+     */
     public String getEstudante(){
         return estudante;
     }
 
+    /**
+     * Retorna o número de matrículo do estudante.
+     * @return número de matrícula.
+     */
     public long getMatricula(){
         return matricula;
     }
@@ -45,6 +55,6 @@ public class Registro extends DocumentoAcademico{
     }
 
     public int hashCode(){
-        return Objects.hash(estudante, matricula);
+        return Objects.hash(super.hashCode(), estudante, matricula);
     }
 }
