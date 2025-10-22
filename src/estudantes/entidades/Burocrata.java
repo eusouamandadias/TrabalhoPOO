@@ -7,13 +7,14 @@ import professor.entidades.*;
 
 /**
  * Classe que traz a lógica do algoritmo de organização e despacho de processos.
- * <br>
- * <br>
+ * <br><br>
+ * 
  * A estratégia implementada utiliza um sistema de "slots" para pré-definir
  * o tipo de documento que cada processo na mesa aceitará, com base em
  * probabilidades criadas por nós, a partir da observação geral do projeto.
  * Isso visa otimizar a organização e evitar a violação das
  * regras da secretaria.
+ * <br><br>
  * 
  * @author Amanda Dias(2510101045) e Rafaela Pacheco(2510101040)
  */
@@ -24,26 +25,34 @@ public class Burocrata {
 
     private Map<Processo, String[]> slotProcessos = new HashMap<>();
     private Map<Processo, Integer> contadoresOciosidade = new HashMap<>();
-
-    // Probabilidades para definição dos slots
-    // Como definimos essas probabilidades:
-    // Observamos que a maioria dos documentos são de graduação, visto que temos
-    // 7/10 cursos.
-    // Portanto, definimos uma probabilidade maior para processos de graduação.
+    
+    /**
+     * Probabilidades para definição dos slots
+     * Como definimos essas probabilidades:
+     * Observamos que a maioria dos documentos são de graduação, visto que temos
+     * 7/10 cursos.
+     * Portanto, definimos uma probabilidade maior para processos de graduação.
+     */
     final double PROB_GRADUACAO = 0.7;
     final double PROB_POS_GRADUACAO = 0.3;
 
-    // Probabilidades para tipos de documentos
+    /**
+     * Probabilidades para tipos de documentos
+     */
     final double PROB_DOC_ADMINISTRATIVO = 0.45;
     final double PROB_DOC_ACADEMICO = 0.25;
     final double PROB_DIPLOMA_CERTIFICADO_ATA = 0.15;
     final double PROB_ATESTADO = 0.10;
     final double PROB_DOC_SUBSTANCIAL = 0.05;
 
-    // Vezes que trabalhar() pode ser chamado sem que um processo seja alterado
+    /**
+     * Vezes que trabalhar() pode ser chamado sem que um processo seja alterado
+     */
     final int LIMITE_DE_CHAMADAS_SEM_TRABALHO = 10;
 
-    // Definindo valor máximo de páginas por processo
+    /**
+     * Definindo valor máximo de páginas por processo
+     */
     final int MAX_PAGINAS_POR_PROCESSO = 250;
 
     /**
@@ -73,8 +82,8 @@ public class Burocrata {
 
     /**
      * Define ou redefine o "slot" de um processo.
-     * <br>
-     * <br>
+     * <br><br>
+     * 
      * Um slot é composto pelo nível do curso (GRAD/POS) e pelo tipo de documento
      * (ex: "atestado", "documento_substancial").
      * A redefinição ocorre se o processo é novo (ainda não está no mapa) ou
@@ -154,15 +163,14 @@ public class Burocrata {
     }
 
     /**
-     * Verifica se um documento é compatível com o slot pré-definido para um
-     * processo.
-     * <br>
-     * <br>
-     * Delega a verificação para métodos auxiliares (verificarSlot*) com base no
-     * tipo de slot.
+     * Verifica se um documento é compatível com o slot pré-definido para um processo.
+     * <br><br>
      * 
-     * @param documento
-     * @param processo
+     * Designa a verificação para métodos auxiliares (verificarSlot*) com base no tipo
+     * de slot.
+     * 
+     * @param documento documento a ser verificado.
+     * @param processo processo com o slot definido.
      * @return true se o documento for compatível, false caso contrário.
      */
     private boolean verificarCompatibilidadeDocumentoProcesso(Documento documento, Processo processo) {
@@ -202,8 +210,8 @@ public class Burocrata {
      * Aceita apenas Atestados e todos devem ser da mesma
      * categoria.
      * 
-     * @param processo
-     * @param documento
+     * @param processo processo (para verificar documentos existentes).
+     * @param documento novo documento.
      * @return true se compatível, false caso contrário.
      */
     private boolean verificarSlotAtestado(Processo processo, Documento documento) {
@@ -303,11 +311,12 @@ public class Burocrata {
             return false;
         }
 
-        // Diferentes Circulares e Ofícios só podem ser despachados no mesmo processo se
-        // tiverem um destinatário em comum. Por exemplo, um Ofício para “Ana Moura”,
-        // uma Circular para “Dulce Pontes” e “Ana Moura”, e uma Circular para “Ana
-        // Moura”, “António Variações” e “Amália Rodrigues” podem ser despachados juntos
-        // no mesmo processo, porque Ana Moura é o destinatário comum entre todos.
+        /* Diferentes Circulares e Ofícios só podem ser despachados no mesmo processo se
+         * tiverem um destinatário em comum. Por exemplo, um Ofício para “Ana Moura”,
+         * uma Circular para “Dulce Pontes” e “Ana Moura”, e uma Circular para “Ana
+         * Moura”, “António Variações” e “Amália Rodrigues” podem ser despachados juntos
+         * no mesmo processo, porque Ana Moura é o destinatário comum entre todos.
+        */
         if (documento instanceof Circular || documento instanceof Oficio) {
             String[] destinatariosNovoDocumento;
 
@@ -480,8 +489,8 @@ public class Burocrata {
 
     /**
      * Aumenta o estresse do burocrata em 1 ponto.
-     * <br>
-     * <br>
+     * <br><br>
+     * 
      * Chamado pela Secretaria quando uma regra (exceto limite de páginas) é
      * violada.
      */
@@ -492,8 +501,8 @@ public class Burocrata {
 
     /**
      * Aumenta o estresse do burocrata em 10 pontos.
-     * <br>
-     * <br>
+     * <br><br>
+     * 
      * Chamado pela Secretaria quando um processo excede o limite de páginas.
      */
     public void estressarMuito() {

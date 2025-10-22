@@ -7,6 +7,8 @@ import java.util.Arrays;
 
 /**
  * Classe que representa uma Ata de reunião.
+ * <br><br>
+ * 
  * @author Amanda Dias (2510101045) e Rafaela Pacheco (2510101040)
  */
 public class Ata extends Documento {
@@ -14,6 +16,16 @@ public class Ata extends Documento {
     private String texto;
     private String[] presentes;
 
+    /**
+     * Contrutor da classe Ata.
+     * 
+     * @param criador nome do criador do documento.
+     * @param codigoCurso código do curso associado ao documento.
+     * @param paginas número de páginas do documento.
+     * @param numero número da ata.
+     * @param texto texto da ata.
+     * @param presentes vetor com os nomes dos presentes.
+     */
     public Ata(String criador, CodigoCurso codigoCurso, int paginas, int numero, String texto, String[] presentes) {
         super(criador, codigoCurso, paginas);
         this.numero = numero;
@@ -45,6 +57,12 @@ public class Ata extends Documento {
         return presentes;
     }
 
+    /**
+     * Compara essa ata com outro objeto, baseando-se nos atributos da ata e da superclasse.
+     * 
+     * @param obj objeto a ser comparado.
+     * @return true se os objetos forem iguais, false caso contrário.
+     */
     public boolean equals(Object obj) {
         if (obj == null) {
             return false;
@@ -66,6 +84,11 @@ public class Ata extends Documento {
         }
     }
 
+    /**
+     * Retorna um código hash para essa ata.
+     * 
+     * @return código hash;
+     */
     public int hashCode() {
         return Objects.hash(super.hashCode(), numero, texto, Arrays.hashCode(presentes));
     }

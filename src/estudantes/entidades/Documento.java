@@ -15,6 +15,13 @@ public abstract class Documento {
     private CodigoCurso codigoCurso;
     private int paginas;
 
+    /**
+     * Construtor da classe abstrata Documento.
+     * 
+     * @param criador nome do criador do documento.
+     * @param codigoCurso código do curso associado ao documento.
+     * @param paginas número de páginas do documento.
+     */
     public Documento(String criador, CodigoCurso codigoCurso, int paginas){
         this.criador = criador;
         this.codigoCurso = codigoCurso;
@@ -45,6 +52,13 @@ public abstract class Documento {
         return paginas;
     }
     
+    /**
+     * Compara esse documento com outro objeto para verificar se são iguais, 
+     * baseando-se no criador, código do curso e número de páginas.
+     * 
+     * @param obj objeto a ser comparado.
+     * @return true se os objetos forem iguais, false caso contrário.
+     */
     public boolean equals(Object obj){ 
         if(obj == null){
             return false;
@@ -66,6 +80,10 @@ public abstract class Documento {
         }
     }
 
+    /**
+     * Retorna um código hash para esse documento, baseado no criador, código do curso e páginas.
+     * @return código hash.
+     */
     public int hashCode(){
         return Objects.hash(criador, codigoCurso, paginas);
     }
