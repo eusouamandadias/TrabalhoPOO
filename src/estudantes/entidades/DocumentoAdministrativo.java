@@ -6,7 +6,7 @@ import professor.entidades.CodigoCurso;
  * Classe que representa um documento administrativo.
  * <br><br>
  *
- * @author Amanda Dias (2510101045) e Rafaela Pacheco (2510101040)
+ * @author Amanda Dias e Rafaela Pacheco
  */
 public class DocumentoAdministrativo extends Documento {
     /**

@@ -8,7 +8,7 @@ import java.util.Arrays;
  * Classe que representa um Plano.
  * <br><br>
  * 
- * @author Amanda Dias (2510101045) e Rafaela Pacheco (2510101040)
+ * @author Amanda Dias e Rafaela Pacheco
  */
 public class Plano extends DocumentoAcademico{
     private String responsavel;

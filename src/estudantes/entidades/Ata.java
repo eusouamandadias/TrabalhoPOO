@@ -9,7 +9,7 @@ import java.util.Arrays;
  * Classe que representa uma Ata de reunião.
  * <br><br>
  * 
- * @author Amanda Dias (2510101045) e Rafaela Pacheco (2510101040)
+ * @author Amanda Dias e Rafaela Pacheco
  */
 public class Ata extends Documento {
     private int numero;

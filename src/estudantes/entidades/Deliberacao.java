@@ -7,7 +7,7 @@ import java.util.Objects;
  * Classe que representa uma deliberação.
  * <br><br>
  * 
- * @author Amanda Dias (2510101045) e Rafaela Pacheco (2510101040)
+ * @author Amanda Dias e Rafaela Pacheco
  */
 public class Deliberacao extends DocumentoAdministrativo{
     private String texto;

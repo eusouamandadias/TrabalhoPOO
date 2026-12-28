@@ -1190,7 +1190,7 @@ import professor.entidades.*;
  * Os únicos métodos públicos devem ser: getEstresse, trabalhar, estressar e
  * estressarMuito.
  * 
- * @author Amanda Dias(2510101045) e Rafaela Pacheco(2510101040)
+ * @author Amanda Dias e Rafaela Pacheco
  */
 public class Burocrata {
     private int estresse = 0;
@@ -1388,7 +1388,7 @@ import professor.entidades.*;
  * Os únicos métodos públicos devem ser: getEstresse, trabalhar, estressar e
  * estressarMuito.
  * 
- * @author Amanda Dias(2510101045) e Rafaela Pacheco(2510101040)
+ * @author Amanda Dias e Rafaela Pacheco
  */
 public class Burocrata {
     private int estresse = 0;
@@ -1640,7 +1640,7 @@ import java.util.Objects;
  * Classe abstrata que representa um documento genérico.
  * <br><br>
  * 
- * @author Amanda Dias (2510101045) e Rafaela Pacheco (2510101040)
+ * @author Amanda Dias e Rafaela Pacheco
  */
 public abstract class Documento {
     private String criador;
@@ -1755,7 +1755,7 @@ import professor.entidades.CodigoCurso;
  * <br>
  *
  *
- * @author Amanda Dias (2510101045) e Rafaela Pacheco (2510101040)
+ * @author Amanda Dias e Rafaela Pacheco
  */
 public class DocumentoAdministrativo extends Documento {
     public DocumentoAdministrativo(String criador, CodigoCurso codigoCurso, int paginas) {

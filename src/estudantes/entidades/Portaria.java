@@ -7,7 +7,7 @@ import java.util.Objects;
  * Classe que representa uma Portaria.
  * <br><br>
  * 
- * @author Amanda Dias (2510101045) e Rafaela Pacheco (2510101040)
+ * @author Amanda Dias e Rafaela Pacheco
  */
 public class Portaria extends Norma{
     private int anoInicio;
